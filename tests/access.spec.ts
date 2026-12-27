@@ -22,17 +22,17 @@ async function active(request:APIRequestContext,origin:string){
 }
 async function enter(page:Page,email:string,secret=password){await page.goto('/entrar');await page.getByLabel('E-mail',{exact:true}).fill(email);await page.getByLabel('Senha',{exact:true}).fill(secret);await page.getByRole('button',{name:'Entrar',exact:true}).click();}
 test('@smoke login, cookie seguro, restauração sem atividade e logout',async({page,request,baseURL})=>{
-  const email=await active(request,baseURL!);await page.setViewportSize({width:390,height:844});await enter(page,email);await expect(page.getByRole('heading',{name:'Sua conta'})).toBeVisible();
+  const email=await active(request,baseURL!);await page.setViewportSize({width:390,height:844});await enter(page,email);await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();
   const cookie=(await page.context().cookies()).find(c=>c.name==='__Host-tb_session');expect(cookie).toMatchObject({httpOnly:true,secure:true,sameSite:'Lax',path:'/'});expect(cookie!.value).toMatch(/^[A-Za-z0-9_-]{43}$/);
   expect(await page.evaluate(()=>document.cookie)).not.toContain('__Host-tb_session');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  const api=page.context().request,before=await (await api.get('/api/v1/auth/session')).json();await page.reload();await expect(page.getByRole('heading',{name:'Sua conta'})).toBeVisible();const restored=await (await api.get('/api/v1/auth/session')).json();expect(restored.idleExpiresAt).toBe(before.idleExpiresAt);
+  const api=page.context().request,before=await (await api.get('/api/v1/auth/session')).json();await page.reload();await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();const restored=await (await api.get('/api/v1/auth/session')).json();expect(restored.idleExpiresAt).toBe(before.idleExpiresAt);
   expect((await api.post('/api/v1/auth/session/activity',{headers:{Origin:baseURL!}})).status()).toBe(403);
   const touch=await api.post('/api/v1/auth/session/activity',{headers:{Origin:baseURL!,'X-CSRF-Token':restored.csrfToken}});expect(touch.status()).toBe(200);expect((await touch.json()).expiresAt).toBe(before.expiresAt);
   await page.getByRole('button',{name:'Sair da conta'}).click();await expect(page.getByRole('heading',{name:'Entre na sua conta'})).toBeVisible();expect((await api.get('/api/v1/auth/session')).status()).toBe(401);
   expect((await api.delete('/api/v1/auth/session',{headers:{Origin:baseURL!}})).status()).toBe(204);
 });
 test('@smoke recuperação por e-mail redefine uma vez e revoga todas as sessões',async({page,request,browser,baseURL})=>{
-  const email=await active(request,baseURL!);await enter(page,email);await expect(page.getByRole('heading',{name:'Sua conta'})).toBeVisible();
+  const email=await active(request,baseURL!);await enter(page,email);await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();
   const other=await browser.newContext({baseURL,ignoreHTTPSErrors:true});
   try{
     expect((await other.request.post('/api/v1/auth/session',{headers:{Origin:baseURL!},data:{email,password}})).status()).toBe(200);
@@ -42,7 +42,7 @@ test('@smoke recuperação por e-mail redefine uma vez e revoga todas as sessõe
     expect((await other.request.get('/api/v1/auth/session')).status()).toBe(401);expect((await page.context().request.get('/api/v1/auth/session')).status()).toBe(401);
     const token=new URLSearchParams(new URL(link).hash.slice(1)).get('token');expect((await request.post('/api/v1/auth/password-resets',{headers:{Origin:baseURL!},data:{token,password:'Changed1!',passwordConfirmation:'Changed1!'}})).status()).toBe(400);
     expect((await request.post('/api/v1/auth/session',{headers:{Origin:baseURL!},data:{email,password}})).status()).toBe(401);
-    await enter(page,email,'Changed1!');await expect(page.getByRole('heading',{name:'Sua conta'})).toBeVisible();
+    await enter(page,email,'Changed1!');await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();
   }finally{await other.close();}
 });
 test('@smoke quinta falha de login inicia pausa e a interface respeita Retry-After',async({page,request,baseURL})=>{
