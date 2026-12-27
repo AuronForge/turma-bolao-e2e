@@ -4,7 +4,7 @@ Testes ponta a ponta da solução integrada. Produto da AuronForge para gestão 
 
 ## Estado atual
 
-Repositório privado iniciado do zero. Esta entrega contém apenas a base documental e as configurações de versionamento. A aplicação, a stack, os comandos de execução e os pipelines serão definidos e implementados em etapas posteriores.
+Smoke Playwright/TypeScript para TB-US-001: cadastro com e-mail capturado, ativação explícita de uso único, validação de senha e limites de reenvio. A execução Chromium usa a aplicação real e versões imutáveis de backend, frontend e infraestrutura. Veja [Cadastro/ativação](docs/registration.md).
 
 ## Responsabilidades previstas
 
@@ -13,7 +13,7 @@ Repositório privado iniciado do zero. Esta entrega contém apenas a base docume
 - Usar dados sintéticos e ambientes isolados.
 - Gerar evidências das execuções e documentar os pré-requisitos.
 
-As responsabilidades acima orientam a separação dos projetos; não representam funcionalidades já implementadas nem uma baseline funcional aprovada.
+As responsabilidades orientam o escopo do repositório. A entrega atual implementa somente cadastro, ativação e reenvio de ativação; as demais jornadas seguem no backlog.
 
 ## Repositórios da solução
 
@@ -32,7 +32,7 @@ cd turma-bolao-e2e
 git switch develop
 ```
 
-Ainda não há aplicação executável, dependências, testes automatizados ou deploy configurados. A escolha das tecnologias e da hospedagem faz parte da próxima etapa.
+Execute `npm ci`, `npm run lint` e `npm run typecheck`. Com Docker/Compose e leitura dos pacotes privados, prepare o navegador e a stack conforme [docs/registration.md](docs/registration.md), execute `npm run test:smoke` e finalize a stack descartável. O workflow preserva evidências por 30 dias.
 
 ## Branches
 
@@ -42,4 +42,4 @@ Ainda não há aplicação executável, dependências, testes automatizados ou d
 - `release/<versao>`: preparação de uma entrega, quando necessária.
 - `hotfix/<id>-<descricao>`: correções urgentes, quando necessárias.
 
-Nesta inicialização foram criadas apenas `main` e `develop`. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
+O fluxo usa merge commit em todos os PRs; trabalho novo parte de `develop` e atualiza o PR aberto da mesma história. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
