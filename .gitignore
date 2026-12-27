@@ -30,3 +30,7 @@ test-results/
 *.tmp
 .DS_Store
 Thumbs.db
+
+.local/
+__pycache__/
+*.py[cod]
