@@ -1,17 +1,7 @@
 # Documentação do Turma Bolão
 
-## Decisões desta inicialização
+Solução iniciada do zero, com repositórios separados de backend, frontend, infraestrutura e E2E. O [discovery](https://github.com/AuronForge/turma-bolao-discovery) concentra as decisões e o backlog. O fluxo de implementação usa `feature/* → develop → release/* → main`, com merge commit.
 
-- Solução iniciada do zero, sem importação do código do BolaoSena.
-- Quatro repositórios na organização AuronForge: backend, frontend, infraestrutura e e2e.
-- Visibilidade privada para os quatro repositórios.
-- `main` como branch padrão e `develop` para integração.
+- [Cadastro/ativação — smoke integrado](registration.md): combinação por digest, preparação, três cenários Chromium e evidências.
 
-## Próximas definições
-
-- Escopo do MVP e critérios de aceite das jornadas.
-- Arquitetura, tecnologias, persistência e contratos de API.
-- Estratégia de ambientes, hospedagem e implantação.
-- Estratégia de testes, qualidade e integração contínua.
-
-Registre as decisões técnicas conforme forem aprovadas. Os projetos ainda não têm aplicação executável nem infraestrutura provisionada.
+Os cenários implementados cobrem parte da matriz candidata do discovery. As demais histórias e a regressão completa nos três navegadores continuam no backlog.
