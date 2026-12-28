@@ -8,6 +8,14 @@ permissions:
   packages: read
 jobs:
   smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: core
+            tests: tests/access.spec.ts tests/activation.spec.ts tests/pools.spec.ts
+          - suite: public
+            tests: tests/public-pools.spec.ts
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -30,11 +38,11 @@ jobs:
       - name: Start exact application combination
         run: python3 scripts/stack.py up
       - name: Real application journeys
-        run: npm run test:smoke
+        run: npm run test:smoke -- ${{ matrix.tests }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: mvp-evidence
+          name: mvp-evidence-${{ matrix.suite }}
           path: |
             playwright-report/
             test-results/

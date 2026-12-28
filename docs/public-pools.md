@@ -9,6 +9,6 @@
 
 Os limites exatos do relógio, rollback em falha de histórico e concorrência de materialização são testes MariaDB do backend, com relógio injetado. Os quatro casos E2E não representam execução integral dos 68 cenários candidatos do discovery. Participação/PNG pertence à TB-US-005.
 
-A combinação fica em `.ci/images.json`, somente digests aprovados pelo CI dos aplicativos. Sem alteração de infraestrutura. O workflow MVP smoke mantém `mvp-evidence` por 30 dias, inclui relatório/traços de falhas/captura e remove a stack própria mesmo em falha.
+A combinação fica em `.ci/images.json`, somente digests aprovados pelo CI dos aplicativos. Sem alteração de infraestrutura. O workflow MVP smoke executa dois grupos em stacks independentes (core: nove casos; public: quatro), respeitando os limites de IP da aplicação sem alterá-los. Mantém `mvp-evidence-core` e `mvp-evidence-public` por 30 dias, inclui relatório/traços de falhas/captura e remove a stack própria mesmo em falha.
 
-Com Docker/Compose e acesso de leitura aos pacotes privados: instalar Chromium, executar `python3 scripts/stack.py up`, `npm run test:smoke`, e `python3 scripts/stack.py down`. Usar dados sintéticos; nenhuma integração de pagamento é chamada. Os dados futuros usam relógio da execução para evitar envelhecimento dos novos casos.
+Com Docker/Compose e acesso de leitura aos pacotes privados: instalar Chromium, executar `python3 scripts/stack.py up`, `npm run test:smoke -- tests/public-pools.spec.ts` para o grupo público ou os três specs anteriores na outra stack, e `python3 scripts/stack.py down`. Usar dados sintéticos; nenhuma integração de pagamento é chamada. Os dados futuros usam relógio da execução para evitar envelhecimento dos novos casos.
