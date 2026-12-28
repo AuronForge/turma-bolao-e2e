@@ -18,6 +18,8 @@ jobs:
             tests: tests/public-pools.spec.ts
           - suite: participation
             tests: tests/participation.spec.ts
+          - suite: payments
+            tests: tests/payments.spec.ts
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
