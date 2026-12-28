@@ -1,5 +1,5 @@
 {
   "backend": "ghcr.io/auronforge/turma-bolao-backend@sha256:785fce96ebd7383d7581dc7e14e23f2adbe821e49d6d4f268efd863f9b295bd6",
-  "frontend": "ghcr.io/auronforge/turma-bolao-frontend@sha256:d5fdaf14bd22e801663153b890b33fb46c61fa3b01841e22a13e10eee049521d",
+  "frontend": "ghcr.io/auronforge/turma-bolao-frontend@sha256:8536244c1b4f9388e8943746ae37522139252e8c778196a6f7a7981e01ae4544",
   "infra": "ghcr.io/auronforge/turma-bolao-infra-bundle@sha256:c43cee68bc36dc4e01d8410729dd729142a7a23b5de535771527195aaa9fd835"
 }

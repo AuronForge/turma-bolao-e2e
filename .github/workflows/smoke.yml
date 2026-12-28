@@ -20,6 +20,8 @@ jobs:
             tests: tests/participation.spec.ts
           - suite: payments
             tests: tests/payments.spec.ts
+          - suite: cancellation
+            tests: tests/cancellation.spec.ts
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
