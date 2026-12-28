@@ -4,7 +4,7 @@ Testes ponta a ponta da solução integrada. Produto da AuronForge para gestão 
 
 ## Estado atual
 
-Smoke Playwright/TypeScript para TB-US-001: cadastro com e-mail capturado, ativação explícita de uso único, validação de senha e limites de reenvio. A execução Chromium usa a aplicação real e versões imutáveis de backend, frontend e infraestrutura. Veja [Cadastro/ativação](docs/registration.md) e [Acesso/recuperação](docs/access.md). A TB-US-002 acrescenta três casos, totalizando seis cenários integrados.
+Smoke Playwright/TypeScript para TB-US-001: cadastro com e-mail capturado, ativação explícita de uso único, validação de senha e limites de reenvio. A execução Chromium usa a aplicação real e versões imutáveis de backend, frontend e infraestrutura. Veja [Cadastro/ativação](docs/registration.md) e [Acesso/recuperação](docs/access.md). A TB-US-003 acrescenta [configuração, concorrência e isolamento](docs/pools.md), totalizando nove cenários integrados.
 
 ## Responsabilidades previstas
 
