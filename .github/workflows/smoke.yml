@@ -1,4 +1,4 @@
-name: Registration smoke
+name: MVP smoke
 on:
   pull_request:
     branches: [develop, main]
@@ -29,12 +29,12 @@ jobs:
         run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
       - name: Start exact application combination
         run: python3 scripts/stack.py up
-      - name: Registration through gateway and captured email
+      - name: Real application journeys
         run: npm run test:smoke
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: registration-evidence
+          name: mvp-evidence
           path: |
             playwright-report/
             test-results/
