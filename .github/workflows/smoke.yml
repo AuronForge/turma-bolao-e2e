@@ -16,6 +16,8 @@ jobs:
             tests: tests/access.spec.ts tests/activation.spec.ts tests/pools.spec.ts
           - suite: public
             tests: tests/public-pools.spec.ts
+          - suite: participation
+            tests: tests/participation.spec.ts
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
