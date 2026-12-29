@@ -1,6 +1,6 @@
 # Rastreabilidade dos cenários do MVP
 
-Os 68 cenários e dez verificações têm destinos por camada. Mapeado identifica onde verificar, sem declarar aprovação individual ou conformidade completa. Os resultados de execução pertencem à combinação/commit e ao relatório do CI. Cinco itens estão explicitamente parciais.
+Os 68 cenários e dez verificações têm destinos por camada. Mapeado identifica onde verificar, sem declarar aprovação individual ou conformidade completa. Os resultados de execução pertencem à combinação/commit e ao relatório do CI. Três itens estão explicitamente parciais.
 
 | ID | Critério | Destinos | Estado |
 | --- | --- | --- | --- |
