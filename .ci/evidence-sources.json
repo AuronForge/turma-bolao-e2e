@@ -334,5 +334,35 @@
     "anchors": [
       "rejects longer wrong values that contain an expected substring"
     ]
+  },
+  "backend:test/openapi.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "e61ec37e53c31583102d1181899d91007599842d",
+    "path": "test/openapi.test.ts",
+    "blobSha": "755d3a6c2eecebc827ae0212d1db4159cb4b5990",
+    "anchors": [
+      "compiles every component and operation schema",
+      "fails on %s",
+      "rejects schema violation in %s"
+    ]
+  },
+  "backend:scripts/test-contract.mjs": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "e61ec37e53c31583102d1181899d91007599842d",
+    "path": "scripts/test-contract.mjs",
+    "blobSha": "2bd6d51333d8af77bf86893af82a463a3b4ea1bd",
+    "anchors": [
+      "has no validated success",
+      "has no validated error"
+    ]
+  },
+  "backend:test/support/contract-app.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "e61ec37e53c31583102d1181899d91007599842d",
+    "path": "test/support/contract-app.ts",
+    "blobSha": "bca9e62cac2fd9296e9c2ecff3ce1ad679d8d279",
+    "anchors": [
+      "OpenAPI exchanges must conform"
+    ]
   }
 }

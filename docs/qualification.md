@@ -36,7 +36,7 @@ qualification.json exige sucesso da matriz e todos os resultados esperados, mesm
 
 A matriz completa pode ser acionada manualmente quando o workflow estiver disponível na branch padrão. Um resultado de PR não substitui homologação real. Uma repetição diagnóstica não aprova promoção; investigue e execute novamente a combinação completa.
 
-O [mapeamento](rastreabilidade.md) identifica duas coberturas parciais. Os estados mapped/partial não são resultados de teste nem porcentagem de cobertura. Revisão e evidências consolidadas ficam no [discovery #23](https://github.com/AuronForge/turma-bolao-discovery/pull/23).
+O [mapeamento](rastreabilidade.md) identifica uma cobertura parcial (homologação real). Os estados mapped/partial não são resultados de teste nem porcentagem de cobertura. Revisão e evidências consolidadas ficam no [discovery #23](https://github.com/AuronForge/turma-bolao-discovery/pull/23).
 
 ## Cenários de falha e comunicação
 

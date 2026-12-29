@@ -16,3 +16,5 @@ Os cenários implementados cobrem parte da matriz candidata do discovery. As nov
 - [Recuperação SMTP e comunicação manual](activation-recovery.md): falha real na pilha descartável, reenvio pela tela e orientação na apuração.
 
 - [OCR do comprovante](receipt-ocr.md): comparação dos seis PNGs por perfil com o recibo persistido e limites de reconhecimento.
+
+- [Conformidade OpenAPI](openapi-conformance.md): gate do backend, destinos de TEC-009 e combinação com a imagem verificada.
