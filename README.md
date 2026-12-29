@@ -6,7 +6,7 @@ Testes ponta a ponta da solução integrada. Produto da AuronForge para gestão 
 
 Playwright/TypeScript cobre as nove histórias com 54 casos lógicos. A [qualificação](docs/qualification.md) acrescenta Chromium/Firefox/WebKit e dois perfis móveis, controles de destino e recibo da combinação. PRs para develop executam 110 casos; a matriz completa para release/acionamento manual possui 190. Integração usa aplicações reais e digests imutáveis em pilhas isoladas.
 
-O [inventário dos 68 cenários e dez verificações](docs/rastreabilidade.md) mantém três coberturas parciais explícitas. Homologação real e smoke de produção exigem configuração própria e não são certificados pelo CI isolado.
+O [inventário dos 68 cenários e dez verificações](docs/rastreabilidade.md) mantém duas coberturas parciais explícitas. Homologação real e smoke de produção exigem configuração própria e não são certificados pelo CI isolado.
 
 ## Responsabilidades previstas
 
@@ -51,3 +51,5 @@ O fluxo usa merge commit em todos os PRs; trabalho novo parte de `develop` e atu
 [Dez jornadas adicionais](docs/apportionments.md) cobrem as três modalidades, divisão igual/proporcional, resíduo, Sem premiação, histórico, reabertura e recuperação após falha de resposta. A regressão completa contém 54 casos em dez grupos isolados.
 
 [Recuperação após falha SMTP e comunicação manual](docs/activation-recovery.md) acrescenta dois cenários. O teste de falha é exclusivo da pilha descartável e exige TB_E2E_ALLOW_MAIL_FAULT=true. Homologação remota coleta 187 casos e não coleta a injeção de falha.
+
+[OCR dos comprovantes](docs/receipt-ocr.md) amplia os seis casos de participação por perfil, mantendo as contagens da matriz. Tesseract 5 e o idioma eng precisam estar disponíveis no PATH. O workflow instala essas dependências somente nos jobs de participação.

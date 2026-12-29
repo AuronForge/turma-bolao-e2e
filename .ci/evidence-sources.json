@@ -316,5 +316,23 @@
     "anchors": [
       "falha real de SMTP preserva a conta e o reenvio pela tela ativa a mesma identidade"
     ]
+  },
+  "e2e:tests/support/receipt-ocr.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/support/receipt-ocr.ts",
+    "blobSha": null,
+    "anchors": [
+      "export function compareReceiptText"
+    ]
+  },
+  "e2e:config/receipt-ocr.test.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "config/receipt-ocr.test.ts",
+    "blobSha": null,
+    "anchors": [
+      "rejects longer wrong values that contain an expected substring"
+    ]
   }
 }

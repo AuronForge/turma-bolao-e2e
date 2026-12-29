@@ -22,4 +22,4 @@ Isso comprova o comportamento observado na interface e na caixa local; não é u
 
 ## Limites preservados
 
-Continuam parciais E2E-023 (comparação de todos os campos do PNG rasterizado), TEC-009 (conformidade integral OpenAPI) e TEC-010 (homologação real e controle de acesso). TB-EN-005 segue em andamento. Mapear um cenário não equivale a aprová-lo; os resultados da combinação executada ficam no PR e no registro de entrega do discovery. Full configurado/coletado não equivale a full executado.
+Na entrega de recuperação SMTP, E2E-023 ainda era parcial. A [comparação OCR do PNG](receipt-ocr.md) acrescenta seu destino integrado. Continuam parciais TEC-009 (conformidade integral OpenAPI) e TEC-010 (homologação real e controle de acesso). TB-EN-005 segue em andamento. Mapear um cenário não equivale a aprová-lo; os resultados da combinação executada ficam no PR e no registro de entrega do discovery. Full configurado/coletado não equivale a full executado.

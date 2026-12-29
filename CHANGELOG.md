@@ -33,3 +33,11 @@
 - Helper restrito à pilha descartável e sete testes de guardas.
 - Comunicação e pagamento manuais na apuração, contato validado sem envio real.
 - 54 casos isolados, seleção PR de 110 e full de 190. Homologação remota coleta 187 e exclui a falha. Três coberturas parciais continuam abertas.
+
+## TB-EN-005 — Conteúdo do PNG
+
+- Releitura privada do comprovante e comparação do resumo com os dados persistidos.
+- OCR local dos seis PNGs por perfil, sem serviço externo, HTML ou metadados como oráculo.
+- 17 grupos de dados, jogos em ordem, preço/total exatos, identidade e datas conferidos.
+- Casos de um/dez jogos nas três modalidades mantêm a matriz de 110 execuções no PR e incluem 30 comparações de PNG.
+- Duas coberturas parciais permanecem: TEC-009 e TEC-010.
