@@ -9,10 +9,14 @@
     "noEmit": true,
     "types": [
       "node"
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "tests",
-    "*.ts"
+    "config",
+    "production",
+    "*.ts",
+    "policy-probes"
   ]
 }

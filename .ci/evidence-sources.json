@@ -1,0 +1,310 @@
+{
+  "backend:test/app.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/app.test.ts",
+    "blobSha": "d7ce082c669b5d3563c20f3d1165485416004d79",
+    "anchors": [
+      "accepts policy boundaries and Unicode uppercase",
+      "normalizes identity, trims name",
+      "returns safe parser errors",
+      "rejects malformed configuration and external delivery"
+    ]
+  },
+  "e2e:tests/activation.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/activation.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "cadastro, e-mail, ativação explícita",
+      "link de uso único",
+      "reenvio desconhecido é genérico"
+    ]
+  },
+  "backend:test/access.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/access.integration.test.ts",
+    "blobSha": "bcc90684c8a1cc365b8ba33753787c85727efa0d",
+    "anchors": [
+      "does not authenticate unknown or pending accounts",
+      "resets once, revokes all existing sessions",
+      "rejects reset at the exact expiry instant",
+      "invalidates the earlier reset link",
+      "creates a secure cookie, returns only session metadata",
+      "serializes simultaneous failed logins",
+      "preserves independent activation limits",
+      "keeps reset requests generic",
+      "clears failure counts on success",
+      "preserves the active account after SMTP failure"
+    ]
+  },
+  "backend:test/mysql.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/mysql.integration.test.ts",
+    "blobSha": "335ba530180aaaf8b557b22a87bc403f63cb79bb",
+    "anchors": [
+      "rejects the exact expiration instant",
+      "enforces five accepted requests per rolling hour",
+      "replaces the previous activation link",
+      "uses the same generic response",
+      "normalizes email counters",
+      "keeps plus tags and dots as separate identities",
+      "preserves the account after delivery failure"
+    ]
+  },
+  "e2e:tests/access.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/access.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "recuperação por e-mail redefine uma vez",
+      "login, cookie seguro",
+      "quinta falha de login inicia pausa"
+    ]
+  },
+  "backend:test/pools.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/pools.integration.test.ts",
+    "blobSha": "8bbe24f1b2e0d105ca4a00a183c59272cf58574b",
+    "anchors": [
+      "including after logout/reset/expiry",
+      "rejects even same-value",
+      "edits descriptions/instructions/contact/draw",
+      "supports %s and game limits 1..10",
+      "closes manually permanently",
+      "extends before expiry with a public notice",
+      "validates date ordering",
+      "opens with equality between submission and payment",
+      "requires the exact strong ETag",
+      "rolls back creation and activity",
+      "isolates list, detail, editing and history",
+      "checks the exact deadline"
+    ]
+  },
+  "e2e:tests/pools.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/pools.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "configuração completa no celular",
+      "conflito entre abas preserva os campos"
+    ]
+  },
+  "e2e:tests/public-pools.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/public-pools.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "publica, compartilha condições",
+      "atualiza avisos",
+      "encerra definitivamente",
+      "prorrogação respeita pagamento fixo",
+      "sorteio preserva prazos"
+    ]
+  },
+  "backend:test/participations.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/participations.integration.test.ts",
+    "blobSha": "0332d7835c11f01806c5c4b0b58e78475ce34dbc",
+    "anchors": [
+      "stores one and ten valid",
+      "rejects invalid/tampered participation",
+      "applies exact modality boundaries",
+      "normalizes email only for grouping",
+      "uses the first normalized name/digits",
+      "blocks same-envelope duplicates independent of number order",
+      "blocks confirmed reservations and permits reuse after cancellation",
+      "respects the configured game limit",
+      "replays the exact receipt after lost response",
+      "protects image access by code, receipt and secret",
+      "rejects new submissions at the exact deadline",
+      "keeps a recorded participation when PNG fails",
+      "serializes concurrent idempotent retries",
+      "does not let a second secret claim",
+      "checks the current clock after a public submission waits"
+    ]
+  },
+  "e2e:tests/participation.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/participation.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "jogos: revisão, registro real e PNG",
+      "outro envio exige jogos distintos",
+      "resposta perdida recupera o mesmo envio",
+      "sem portal em outra aba",
+      "formulário aberto antes do encerramento",
+      "contato público atualizado",
+      "PNG indisponível mantém ID"
+    ]
+  },
+  "e2e:tests/apportionments.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/apportionments.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "proporcional agrupa vários comprovantes",
+      "bloqueia resultado antes de finalizar",
+      "correção preserva histórico e reabertura",
+      "classifica todas as faixas",
+      "rateio igual considera todos os elegíveis",
+      "não duplica organizador ou resíduo",
+      "sem elegíveis",
+      "sem premiação mantém parcelas e resíduo zero",
+      "valida valores negativos ou sem prêmio positivo"
+    ]
+  },
+  "backend:test/payments.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/payments.integration.test.ts",
+    "blobSha": "11a5986feaa3cc71451849aa215b15571a8c1e19",
+    "anchors": [
+      "formatting-only phone difference",
+      "confirms the full total manually",
+      "fullAmountReceived:false",
+      "allows payment at %s to be checked after the deadline",
+      "cancels %s with reason/history",
+      "accepts late payment with an explicit recorded decision",
+      "latePaymentRejected",
+      "blocks divergent contact until a manual review",
+      "serializes confirmation against cancellation",
+      "rolls back %s and its history",
+      "isolates every route by owner",
+      "allows payment at %s",
+      "requires Origin, session, CSRF"
+    ]
+  },
+  "e2e:tests/payments.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/payments.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "divergência exige observação",
+      "conferência integral no celular",
+      "recusa de registro parcial",
+      "data posterior ao prazo exige aceitação explícita",
+      "recusa de atraso cancela com motivo",
+      "sua revisão não confirma pagamento automaticamente",
+      "cancelamento concorrente prevalece"
+    ]
+  },
+  "e2e:tests/cancellation.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/cancellation.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "permite novo envio sem editar o original",
+      "cancela pendente no celular",
+      "preserva outro confirmado da mesma pessoa",
+      "cancela confirmado após encerramento",
+      "confirmação concorrente impede cancelamento"
+    ]
+  },
+  "backend:test/receipt-image.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/receipt-image.test.ts",
+    "blobSha": "8ba4ed7202b78f1170eb800817306e88d4d11a9a",
+    "anchors": [
+      "renders legible bounded PNGs"
+    ]
+  },
+  "backend:test/apportionments.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/apportionments.integration.test.ts",
+    "blobSha": "bf8f954a65b57b0e832d35341b8b14f50a66aa42",
+    "anchors": [
+      "excluding cancelled",
+      "requires finalized/current composition",
+      "preserves original inputs/shares/classifications",
+      "classifies every approved tier",
+      "calculates exact %s shares",
+      "maximum 18-digit amount",
+      "blocks empty composition",
+      "records no prize with zero shares/remainder",
+      "rejects positive money without winners and missing/zero",
+      "refuses invalid money",
+      "rolls back correction",
+      "isolates writes, list and detail",
+      "requires Origin, CSRF, observed revision"
+    ]
+  },
+  "e2e:tests/conference.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/conference.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "bloqueia aberto e pendente, resolve pela gestão",
+      "bloqueia aberto e pendente",
+      "composição congela agrupamento",
+      "reabertura explícita mantém envios fechados"
+    ]
+  },
+  "backend:test/conference.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "7e40d8405c9aadf56bfd9ded47a1561e3880826d",
+    "path": "test/conference.integration.test.ts",
+    "blobSha": "6bb427c3d24ab690b789194a61a1d691fade5311",
+    "anchors": [
+      "requires closed entries even for an empty",
+      "blocks pending receipts",
+      "freezes immutable receipt/game/member",
+      "allows only one simultaneous finalization",
+      "rolls back the entire finalization",
+      "serializes a pending confirmation against finalization",
+      "serializes cancellation against finalization"
+    ]
+  },
+  "frontend:src/ApportionmentsManager.tsx": {
+    "repository": "AuronForge/turma-bolao-frontend",
+    "ref": "aa0207c774a5becdef87960090b0c4c74bbb81ec",
+    "path": "src/ApportionmentsManager.tsx",
+    "blobSha": "5e839fe7c114bae3e6c1838f010b86834d73a8cd",
+    "anchors": [
+      "Pagamentos dos prêmios e comunicação pelo WhatsApp são manuais"
+    ]
+  },
+  "frontend:test/App.test.tsx": {
+    "repository": "AuronForge/turma-bolao-frontend",
+    "ref": "aa0207c774a5becdef87960090b0c4c74bbb81ec",
+    "path": "test/App.test.tsx",
+    "blobSha": "7ce08d5e784f185041aa74b11dcaf8bf90145e0d",
+    "anchors": [
+      "submits registration and explains the generic result",
+      "offers resend for a missing activation token"
+    ]
+  },
+  "infra:tests/test_local_guards.py": {
+    "repository": "AuronForge/turma-bolao-infra",
+    "ref": "31596caa5f6ef5c174a7884142b358e348555127",
+    "path": "tests/test_local_guards.py",
+    "blobSha": "5f8c0d97531f56cc48f7b87ffced265ef746f3da",
+    "anchors": [
+      "def test_remote_docker_host_is_rejected"
+    ]
+  },
+  "infra:compose.yaml": {
+    "repository": "AuronForge/turma-bolao-infra",
+    "ref": "31596caa5f6ef5c174a7884142b358e348555127",
+    "path": "compose.yaml",
+    "blobSha": "7e954ebb752a1d0011ad93d52be066d79cb10ed1",
+    "anchors": [
+      "127.0.0.1:${TB_HTTPS_PORT"
+    ]
+  }
+}

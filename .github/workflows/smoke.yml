@@ -1,41 +1,38 @@
-name: MVP smoke
+name: MVP qualification
 on:
   pull_request:
     branches: [develop, main]
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Isolated qualification scope; never deploys or targets production
+        required: true
+        default: full
+        type: choice
+        options: [pr, full]
 permissions:
   contents: read
   packages: read
 jobs:
-  smoke:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - suite: core
-            tests: tests/access.spec.ts tests/activation.spec.ts tests/pools.spec.ts
-          - suite: public
-            tests: tests/public-pools.spec.ts
-          - suite: participation
-            tests: tests/participation.spec.ts
-          - suite: payments
-            tests: tests/payments.spec.ts
-          - suite: cancellation
-            tests: tests/cancellation.spec.ts
-          - suite: conference
-            tests: tests/conference.spec.ts --grep @conference
-          - suite: versions
-            tests: tests/conference.spec.ts --grep @versions
-          - suite: payout
-            tests: tests/apportionments.spec.ts --grep '@payout '
-          - suite: results
-            tests: tests/apportionments.spec.ts --grep @results
-          - suite: payout-history
-            tests: tests/apportionments.spec.ts --grep @payout-history
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      scope: ${{ steps.plan.outputs.scope }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || (github.base_ref == 'main' && 'full' || 'pr') }}
+        run: |
+          echo "matrix=$(python3 scripts/matrix.py "$SCOPE")" >> "$GITHUB_OUTPUT"
+          echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
+  checks:
+    runs-on: ubuntu-24.04
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TB_E2E_TARGET: isolated
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -47,22 +44,50 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Authenticate private registry
-        run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
-      - name: Start exact application combination
-        run: python3 scripts/stack.py up
-      - name: Real application journeys
-        run: npm run test:smoke -- ${{ matrix.tests }}
+      - run: npm run test:policy
+      - run: python3 -m unittest discover -s script-tests -v
+      - run: python3 scripts/check-traceability.py
+      - run: npx playwright test --list
+      - run: npx playwright test --config=playwright.homologation.config.ts --list
+      - name: Verify production collection without contacting a server
+        env:
+          PRODUCTION_ORIGIN: https://production.example.test
+          CONFIRM_PRODUCTION_SMOKE: "true"
+        run: npx playwright test --config=playwright.production.config.ts --list
+  suites:
+    needs: [plan, checks]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/isolated-suite.yml
+    with:
+      project: ${{ matrix.project }}
+      browser: ${{ matrix.browser }}
+      suite: ${{ matrix.suite }}
+  qualification:
+    needs: [plan, checks, suites]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      SUITES_RESULT: ${{ needs.suites.result }}
+      SCOPE: ${{ needs.plan.outputs.scope }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Collect this run's evidence
+        run: gh run download "$GITHUB_RUN_ID" --pattern 'mvp-evidence-*' --dir .local/evidence
+      - name: Require every clean result from the same combination
+        run: python3 scripts/qualification.py "$SCOPE" .local/evidence
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: mvp-evidence-${{ matrix.suite }}
-          path: |
-            playwright-report/
-            test-results/
+          name: qualification-receipt
+          path: qualification.json
+          if-no-files-found: ignore
           retention-days: 30
-      - name: Remove this test stack
-        if: always()
-        run: python3 scripts/stack.py down

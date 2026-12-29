@@ -1,0 +1,1306 @@
+{
+  "baseline": "discovery@6a4eec068304e7626c45717b8238a1202ab3e131",
+  "meaning": "mapped identifies test destinations, not a pass result or percentage of coverage",
+  "items": [
+    {
+      "id": "E2E-001",
+      "requirement": "Cadastro com senha válida de 8 a 64 caracteres, incluindo pelo menos uma maiúscula, um número e um caractere especial, cria conta aguardando confirmação; ativação permite acesso à gestão. Cobrir os limites inclusivos e a rejeição de senhas fora do comprimento ou sem algum requisito obrigatório",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/app.test.ts",
+          "anchor": "accepts policy boundaries and Unicode uppercase"
+        },
+        {
+          "source": "e2e:tests/activation.spec.ts",
+          "anchor": "cadastro, e-mail, ativação explícita"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-002",
+      "requirement": "Conta ainda não ativada não consegue criar bolão; link de ativação vencido após 24 horas ou já consumido não ativa a conta",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "does not authenticate unknown or pending accounts"
+        },
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "rejects the exact expiration instant"
+        },
+        {
+          "source": "e2e:tests/activation.spec.ts",
+          "anchor": "link de uso único"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-003",
+      "requirement": "Organizador recupera senha por link de uso único enviado ao e-mail, dentro da validade de 30 minutos; solicitar o link preserva as sessões existentes. Concluir a redefinição invalida todas elas e exige novo login com a nova senha. A nova senha deve cumprir a política do cadastro: 8 a 64 caracteres, pelo menos uma maiúscula, um número e um caractere especial",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "resets once, revokes all existing sessions"
+        },
+        {
+          "source": "e2e:tests/access.spec.ts",
+          "anchor": "recuperação por e-mail redefine uma vez"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-004",
+      "requirement": "Link de recuperação vencido após 30 minutos ou já consumido em uma redefinição bem-sucedida não permite redefinir a senha novamente",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "rejects reset at the exact expiry instant"
+        },
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "invalidates the earlier reset link"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-005",
+      "requirement": "Sair encerra o acesso autenticado à gestão. A sessão termina ao atingir 30 minutos sem atividade ou 1 hora desde o login, o que ocorrer primeiro. Uma sessão encerrada por inatividade ou token expirado não autoriza acesso à gestão nem às rotas autenticadas, exigindo novo login; atividade não estende o limite máximo de 1 hora",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "creates a secure cookie, returns only session metadata"
+        },
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "including after logout/reset/expiry"
+        },
+        {
+          "source": "e2e:tests/access.spec.ts",
+          "anchor": "login, cookie seguro"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-006",
+      "requirement": "Organizador configura modalidade, concurso manual, datas, preço, rateio, limite inteiro de 1 a 10 jogos por envio e Pix; abre e compartilha o bolão",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/pools.spec.ts",
+          "anchor": "configuração completa no celular"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "publica, compartilha condições"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-007",
+      "requirement": "Após abrir, modalidade, número do concurso, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "rejects even same-value"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "publica, compartilha condições"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-008",
+      "requirement": "Descrição e instruções podem ser alteradas após a abertura; o histórico registra a edição",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "edits descriptions/instructions/contact/draw"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "atualiza avisos"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-009",
+      "requirement": "Envio válido para cada modalidade cria comprovante pendente com a quantidade simples de dezenas correta",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "stores one and ten valid"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "jogos: revisão, registro real e PNG"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-010",
+      "requirement": "Quantidade incorreta de dezenas, repetição dentro do jogo ou número fora da modalidade bloqueiam o envio",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "rejects invalid/tampered participation"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "applies exact modality boundaries"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-011",
+      "requirement": "Nome, WhatsApp com DDD e e-mail são obrigatórios; formato inválido impede concluir",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "rejects invalid/tampered participation"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-012",
+      "requirement": "Pessoa sem conta envia a participação sem login e sem confirmação de e-mail",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "jogos: revisão, registro real e PNG"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-013",
+      "requirement": "Dois envios com o mesmo e-mail normalizado no mesmo bolão geram comprovantes agrupados para a mesma pessoa; variar maiúsculas ou espaços externos não altera o agrupamento, e cada comprovante preserva os dados informados no envio",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "normalizes email only for grouping"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "proporcional agrupa vários comprovantes"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-014",
+      "requirement": "Mesmo e-mail normalizado com nome ou dígitos do WhatsApp divergentes é aceito e sinalizado; diferenças apenas na máscara do WhatsApp não geram divergência. Cada comprovante mantém os dados originais do envio",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "uses the first normalized name/digits"
+        },
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "formatting-only phone difference"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "divergência exige observação"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-015",
+      "requirement": "Mesma combinação repetida no próprio envio é bloqueada, inclusive com dezenas em outra ordem",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "blocks same-envelope duplicates independent of number order"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-016",
+      "requirement": "Combinação já presente em comprovante pendente ou confirmado do mesmo e-mail normalizado e bolão é bloqueada em novo envio, inclusive com variações apenas de maiúsculas ou espaços externos no e-mail",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "normalizes email only for grouping"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "outro envio exige jogos distintos"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-017",
+      "requirement": "Combinação de comprovante cancelado pode ser enviada novamente enquanto o bolão está aberto",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "blocks confirmed reservations and permits reuse after cancellation"
+        },
+        {
+          "source": "e2e:tests/cancellation.spec.ts",
+          "anchor": "permite novo envio sem editar o original"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-018",
+      "requirement": "E-mails diferentes podem enviar a mesma combinação no mesmo bolão",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "normalizes email only for grouping"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-019",
+      "requirement": "Agrupamento e bloqueio de repetição de um bolão não impedem o envio da pessoa em outro bolão",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "normalizes email only for grouping"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-020",
+      "requirement": "Configuração aceita limite inteiro de 1 a 10 jogos por envio e recusa zero, valores acima de 10 ou fracionários. O envio respeita o limite do bolão e o teto de 10; excesso é recusado na interface e no backend, inclusive por chamada direta à API. Cobrir os limites inferior e superior nas três modalidades",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "supports %s and game limits 1..10"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "respects the configured game limit"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "jogos: revisão, registro real e PNG"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-021",
+      "requirement": "Revisão e comprovante apresentam o total consistente com a quantidade de jogos e o preço do bolão",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "stores one and ten valid"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "jogos: revisão, registro real e PNG"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-022",
+      "requirement": "Resposta perdida após gravação e nova tentativa recuperam o mesmo comprovante, sem duplicar participação",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "replays the exact receipt after lost response"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "resposta perdida recupera o mesmo envio"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-023",
+      "requirement": "Após concluir, resumo e PNG correspondem ao envio persistido e apresentam Aguardando confirmação de pagamento; validar geração e legibilidade com 1 e 10 jogos nas três modalidades, quando o limite do bolão permitir",
+      "coverage": "partial",
+      "destinations": [
+        {
+          "source": "backend:test/receipt-image.test.ts",
+          "anchor": "renders legible bounded PNGs"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "jogos: revisão, registro real e PNG"
+        }
+      ],
+      "remaining": "A comparação automatizada do texto rasterizado do PNG com todos os campos persistidos ainda não existe; geração, dimensões, resumo e capturas visuais são cobertos."
+    },
+    {
+      "id": "E2E-024",
+      "requirement": "Jogo enviado fica imutável; correção exige cancelamento e novo envio antes do encerramento",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/cancellation.spec.ts",
+          "anchor": "permite novo envio sem editar o original"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "blocks confirmed reservations and permits reuse after cancellation"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-025",
+      "requirement": "Página pública não revela dados dos envios anteriores ao informar um e-mail já usado",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "sem portal em outra aba"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "protects image access by code, receipt and secret"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-026",
+      "requirement": "Organizador registra recebimento integral após conferência e o comprovante fica confirmado",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "confirms the full total manually"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "conferência integral no celular"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-027",
+      "requirement": "Recebimento parcial não é registrado como pagamento integral confirmado",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "recusa de registro parcial"
+        },
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "fullAmountReceived:false"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-028",
+      "requirement": "Conferência posterior ao prazo aceita pagamento realizado dentro do prazo configurado",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "allows payment at %s to be checked after the deadline"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-029",
+      "requirement": "Cancelar comprovante pendente ou confirmado exige motivo e mantém histórico",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "cancels %s with reason/history"
+        },
+        {
+          "source": "e2e:tests/cancellation.spec.ts",
+          "anchor": "cancela pendente no celular"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-030",
+      "requirement": "Cancelar um comprovante não cancela os demais da pessoa; só os confirmados restantes compõem o rateio",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/cancellation.spec.ts",
+          "anchor": "preserva outro confirmado da mesma pessoa"
+        },
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "excluding cancelled"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-031",
+      "requirement": "Prazo de envio vigente vencido bloqueia novo registro mesmo com formulário aberto anteriormente, considerando a última prorrogação válida",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "rejects new submissions at the exact deadline"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "formulário aberto antes do encerramento"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-032",
+      "requirement": "Encerramento manual antecipado bloqueia novos envios e preserva a data de pagamento configurada",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "closes manually permanently"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "encerra definitivamente"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-033",
+      "requirement": "Após encerramento, conferência e cancelamento dos registros existentes continuam disponíveis",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/cancellation.spec.ts",
+          "anchor": "cancela confirmado após encerramento"
+        },
+        {
+          "source": "e2e:tests/conference.spec.ts",
+          "anchor": "bloqueia aberto e pendente, resolve pela gestão"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-034",
+      "requirement": "Finalizar conferência com recebimento ainda aberto é bloqueado e orienta encerrar os envios primeiro, mesmo sem comprovantes pendentes. Com envios encerrados, pendências também bloqueiam a finalização e são apresentadas para resolução",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "requires closed entries even for an empty"
+        },
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "blocks pending receipts"
+        },
+        {
+          "source": "e2e:tests/conference.spec.ts",
+          "anchor": "bloqueia aberto e pendente"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-035",
+      "requirement": "Envios encerrados e todos os comprovantes confirmados ou cancelados permitem finalizar e gerar uma versão da composição que identifica participantes, comprovantes e jogos considerados; alterações simultâneas não permitem ignorar pré-requisitos ou congelar dados desatualizados",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "freezes immutable receipt/game/member"
+        },
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "allows only one simultaneous finalization"
+        },
+        {
+          "source": "e2e:tests/conference.spec.ts",
+          "anchor": "composição congela agrupamento"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-036",
+      "requirement": "Resultado e apuração ficam indisponíveis antes da finalização da conferência",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "requires finalized/current composition"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "bloqueia resultado antes de finalizar"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-037",
+      "requirement": "Reabrir conferência registra a ação, invalida a apuração vigente e preserva a anterior no histórico, mantendo novos envios bloqueados. Nova finalização gera outra versão da composição; um novo cálculo deve referenciá-la",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "preserves original inputs/shares/classifications"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "correção preserva histórico e reabertura"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-038",
+      "requirement": "Resultado manual válido classifica cada jogo válido da composição finalizada: Mega-Sena com 4, 5 ou 6 acertos; Lotofácil com 11, 12, 13, 14 ou 15; Quina com 2, 3, 4 ou 5. Cobrir todas as faixas; a apuração registra a versão da composição, o resultado e o valor informado pelo organizador",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "classifies every approved tier"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "classifica todas as faixas"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-039",
+      "requirement": "Rateio igual considera cada e-mail elegível uma vez, mesmo com vários comprovantes confirmados",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "calculates exact %s shares"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "rateio igual considera todos os elegíveis"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-040",
+      "requirement": "Rateio proporcional soma apenas os jogos dos comprovantes confirmados de cada e-mail",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "calculates exact %s shares"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "proporcional agrupa vários comprovantes"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-041",
+      "requirement": "Nos dois modelos de rateio, parcelas são arredondadas para baixo em centavos; o resíduo fica destacado para o organizador e, somado às parcelas, reconcilia o total. Cobrir resíduo zero e positivo e organizador com ou sem participação elegível, sem duplicar sua cota regular",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "calculates exact %s shares"
+        },
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "maximum 18-digit amount"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "não duplica organizador ou resíduo"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-042",
+      "requirement": "Corrigir o resultado ou o valor destinado ao rateio gera nova apuração e preserva a anterior no histórico; cada apuração mantém referências à composição, ao resultado e ao valor originais para explicar e reproduzir o cálculo correspondente",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "preserves original inputs/shares/classifications"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "correção preserva histórico e reabertura"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-043",
+      "requirement": "Instruções de comunicação apontam para o WhatsApp do organizador; o teste não envia mensagem real",
+      "coverage": "partial",
+      "destinations": [
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "contato público atualizado"
+        },
+        {
+          "source": "frontend:src/ApportionmentsManager.tsx",
+          "anchor": "Pagamentos dos prêmios e comunicação pelo WhatsApp são manuais"
+        }
+      ],
+      "remaining": "A indicação de fluxo manual na apuração está na interface; as instruções de WhatsApp são exercitadas no fluxo de participação, sem envio real."
+    },
+    {
+      "id": "E2E-044",
+      "requirement": "Organizador aceita recebimento integral realizado fora do prazo, confirma o comprovante e registra a decisão; permanecem inalterados o prazo configurado e o bloqueio de novos envios",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "accepts late payment with an explicit recorded decision"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "data posterior ao prazo exige aceitação explícita"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-045",
+      "requirement": "Organizador recusa pagamento realizado fora do prazo e cancela o comprovante com motivo e histórico; eventual devolução segue manual",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "latePaymentRejected"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "recusa de atraso cancela com motivo"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-046",
+      "requirement": "Organizador prorroga o prazo de envios com o bolão aberto, antes do vencimento vigente; registra histórico, exibe aviso, mantém o prazo de pagamento e passa a usar o novo limite para aceitar envios e encerrar automaticamente",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "extends before expiry with a public notice"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "prorrogação respeita pagamento fixo"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-047",
+      "requirement": "Bolão encerrado manualmente ou por vencimento não permite prorrogação que reabra envios; reabrir conferência também mantém o recebimento encerrado",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "closes manually permanently"
+        },
+        {
+          "source": "e2e:tests/conference.spec.ts",
+          "anchor": "reabertura explícita mantém envios fechados"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-048",
+      "requirement": "Organizador corrige data/hora do sorteio após a abertura; mantém modalidade e número do concurso, registra histórico, exibe aviso e preserva os prazos de envio e pagamento e o encerramento já ocorrido",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "edits descriptions/instructions/contact/draw"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "sorteio preserva prazos"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-049",
+      "requirement": "Organizador atualiza seu WhatsApp após a abertura; a alteração fica no histórico, há aviso na página e os links de contato públicos passam a usar o número atualizado",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "contato público atualizado"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "atualiza avisos"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-050",
+      "requirement": "Abertura aceita prazo de envios menor ou igual ao de pagamento e pagamento anterior ao sorteio; bloqueia envios após pagamento e pagamento no mesmo instante ou depois do sorteio",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "validates date ordering"
+        },
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "opens with equality between submission and payment"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-051",
+      "requirement": "Prorrogação dos envios ou correção da data/hora do sorteio que viole envios <= pagamento < sorteio é recusada, preservando a configuração anterior e sem ajustar outros prazos automaticamente",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "validates date ordering"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "prorrogação respeita pagamento fixo"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-052",
+      "requirement": "Comprovante com divergência sinalizada não permite confirmar pagamento sem conferência manual registrada e observação preenchida",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "blocks divergent contact until a manual review"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "divergência exige observação"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-053",
+      "requirement": "Organizador registra a conferência e a observação e pode confirmar o pagamento integral; histórico identifica ação, responsável e data/hora, mantendo dados originais e agrupamento por e-mail",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "blocks divergent contact until a manual review"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "sua revisão não confirma pagamento automaticamente"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-054",
+      "requirement": "Composição finalizada sem participantes confirmados bloqueia o cálculo do rateio e não atribui automaticamente o total ao organizador",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "blocks empty composition"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "sem elegíveis"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-055",
+      "requirement": "Ausência de jogos válidos premiados registra Sem premiação, com parcelas e resíduo zerados; jogos com menos de 4 acertos na Mega-Sena, 11 na Lotofácil ou 2 na Quina não são classificados como premiados",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "records no prize with zero shares/remainder"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "sem premiação mantém parcelas e resíduo zero"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-056",
+      "requirement": "Jogos válidos premiados e participantes elegíveis exigem valor positivo para calcular o rateio; zero ou ausência de valor impedem concluir o cálculo",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "rejects positive money without winners and missing/zero"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "valida valores negativos ou sem prêmio positivo"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-057",
+      "requirement": "Valor negativo ou inválido impede concluir a apuração financeira",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "refuses invalid money"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "valida valores negativos ou sem prêmio positivo"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-058",
+      "requirement": "A quinta tentativa de login incorreta em uma janela de 15 minutos por conta aciona uma pausa de 15 minutos nas novas tentativas; as sessões já abertas permanecem válidas e outra conta mantém sua contagem independente",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "does not authenticate unknown or pending accounts"
+        },
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "serializes simultaneous failed logins"
+        },
+        {
+          "source": "e2e:tests/access.spec.ts",
+          "anchor": "quinta falha de login inicia pausa"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-059",
+      "requirement": "Solicitações de e-mail respeitam intervalo mínimo de 60 segundos e máximo de 5 por hora, por endereço e por finalidade; cobrir ativação e recuperação, excesso de solicitações e independência entre endereços e finalidades",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "enforces five accepted requests per rolling hour"
+        },
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "preserves independent activation limits"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-060",
+      "requirement": "Emitir novo link de ativação ou recuperação invalida o anterior da mesma finalidade; o novo link respeita sua validade e uso único e não invalida links de outra finalidade",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "replaces the previous activation link"
+        },
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "invalidates the earlier reset link"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-061",
+      "requirement": "Solicitações de e-mail retornam resposta genérica para endereços cadastrados e não cadastrados, sem revelar a existência da conta",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "uses the same generic response"
+        },
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "keeps reset requests generic"
+        },
+        {
+          "source": "e2e:tests/activation.spec.ts",
+          "anchor": "reenvio desconhecido é genérico"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-062",
+      "requirement": "Maiúsculas e espaços externos no e-mail são desconsiderados na identificação da conta, no login, nas solicitações de e-mail e nos limites por endereço; essas variações não criam outra identificação nem reiniciam as contagens",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "normalizes email counters"
+        },
+        {
+          "source": "backend:test/app.test.ts",
+          "anchor": "normalizes identity, trims name"
+        },
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "clears failure counts on success"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-063",
+      "requirement": "Pontos e sufixos `+` permanecem na normalização do e-mail; endereços que diferem por esses elementos mantêm identificações e agrupamentos distintos, sem aplicar equivalências específicas de provedores",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "keeps plus tags and dots as separate identities"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "normalizes email only for grouping"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-064",
+      "requirement": "Duas abas alteram um rascunho a partir do mesmo estado; a alteração válida já gravada é preservada, e salvar a versão desatualizada exige recarregar e revisar, sem sobrescrita silenciosa",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "requires the exact strong ETag"
+        },
+        {
+          "source": "e2e:tests/pools.spec.ts",
+          "anchor": "conflito entre abas preserva os campos"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-065",
+      "requirement": "Confirmação e cancelamento simultâneos do mesmo comprovante aceitam a primeira alteração válida gravada; a outra ação exige recarregar e revisar o estado atual antes de uma nova tentativa",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "serializes confirmation against cancellation"
+        },
+        {
+          "source": "e2e:tests/payments.spec.ts",
+          "anchor": "cancelamento concorrente prevalece"
+        },
+        {
+          "source": "e2e:tests/cancellation.spec.ts",
+          "anchor": "confirmação concorrente impede cancelamento"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-066",
+      "requirement": "Falha na gravação da alteração ou do histórico desfaz a operação inteira; não ficam dados alterados sem histórico nem evento que indique uma operação não realizada",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "rolls back creation and activity"
+        },
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "rolls back %s and its history"
+        },
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "rolls back the entire finalization"
+        },
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "rolls back correction"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-067",
+      "requirement": "Após gravar o envio, falha na geração do PNG preserva a participação e mantém resumo e identificador na tela. Tentar gerar novamente produz a imagem do mesmo comprovante, com os mesmos jogos e valor, sem criar outra participação",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "keeps a recorded participation when PNG fails"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "PNG indisponível mantém ID"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "E2E-068",
+      "requirement": "Falha no envio da ativação após gravar o cadastro preserva a mesma conta aguardando ativação; a tela orienta Reenviar ativação, respeitando os limites e a resposta genérica. Nova tentativa reutiliza a conta, e criar bolões permanece bloqueado até confirmar o e-mail",
+      "coverage": "partial",
+      "destinations": [
+        {
+          "source": "backend:test/mysql.integration.test.ts",
+          "anchor": "preserves the account after delivery failure"
+        },
+        {
+          "source": "frontend:test/App.test.tsx",
+          "anchor": "submits registration and explains the generic result"
+        },
+        {
+          "source": "frontend:test/App.test.tsx",
+          "anchor": "offers resend for a missing activation token"
+        }
+      ],
+      "remaining": "Os destinos comprovam preservação da conta, resposta genérica e reenvio separadamente; falta o cenário integrado de falha SMTP de ativação seguida de reenvio pela tela."
+    },
+    {
+      "id": "TEC-001",
+      "requirement": "Organizador não consulta nem modifica bolões e comprovantes de outro organizador, inclusive por chamada direta à API",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "isolates list, detail, editing and history"
+        },
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "isolates every route by owner"
+        },
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "isolates writes, list and detail"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-002",
+      "requirement": "Backend recalcula valores e valida modalidade, limites e prazos, sem confiar apenas na interface",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "stores one and ten valid"
+        },
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "calculates exact %s shares"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-003",
+      "requirement": "Envios concorrentes não ultrapassam as regras de combinação repetida, nem duplicam uma requisição idempotente",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "serializes concurrent idempotent retries"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "does not let a second secret claim"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-004",
+      "requirement": "Finalização concorrente com confirmação/cancelamento verifica o estado atualizado, exige envios encerrados, bloqueia pendências e mantém composição consistente e identificável; alterações posteriores da composição exigem reabertura explícita",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "serializes a pending confirmation against finalization"
+        },
+        {
+          "source": "backend:test/conference.integration.test.ts",
+          "anchor": "serializes cancellation against finalization"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-005",
+      "requirement": "Falha na geração do PNG após a gravação mantém a participação, o resumo e o identificador; Tentar gerar novamente repete apenas a geração da imagem do mesmo comprovante, preservando jogos e valor sem duplicação",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "keeps a recorded participation when PNG fails"
+        },
+        {
+          "source": "e2e:tests/participation.spec.ts",
+          "anchor": "PNG indisponível mantém ID"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-006",
+      "requirement": "Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "infra:tests/test_local_guards.py",
+          "anchor": "def test_remote_docker_host_is_rejected"
+        },
+        {
+          "source": "infra:compose.yaml",
+          "anchor": "127.0.0.1:${TB_HTTPS_PORT"
+        },
+        {
+          "source": "e2e:tests/public-pools.spec.ts",
+          "anchor": "publica, compartilha condições"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-007",
+      "requirement": "Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/access.integration.test.ts",
+          "anchor": "preserves the active account after SMTP failure"
+        },
+        {
+          "source": "e2e:tests/access.spec.ts",
+          "anchor": "recuperação por e-mail redefine uma vez"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-008",
+      "requirement": "Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido",
+      "coverage": "mapped",
+      "destinations": [
+        {
+          "source": "backend:test/pools.integration.test.ts",
+          "anchor": "checks the exact deadline"
+        },
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "allows payment at %s"
+        },
+        {
+          "source": "backend:test/participations.integration.test.ts",
+          "anchor": "checks the current clock after a public submission waits"
+        }
+      ],
+      "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
+    },
+    {
+      "id": "TEC-009",
+      "requirement": "Endpoints seguem o contrato documentado em OpenAPI; respostas de erro preservam `code`, `message`, `requestId` e erros em `fields` quando aplicável, permitindo tratamento consistente e correlação com logs sem expor dados de outros organizadores ou participantes",
+      "coverage": "partial",
+      "destinations": [
+        {
+          "source": "backend:test/app.test.ts",
+          "anchor": "returns safe parser errors"
+        },
+        {
+          "source": "backend:test/payments.integration.test.ts",
+          "anchor": "requires Origin, session, CSRF"
+        },
+        {
+          "source": "backend:test/apportionments.integration.test.ts",
+          "anchor": "requires Origin, CSRF, observed revision"
+        }
+      ],
+      "remaining": "A presença das 31 rotas e testes de respostas específicas não certifica conformidade integral de todos os schemas OpenAPI."
+    },
+    {
+      "id": "TEC-010",
+      "requirement": "Ativação e recuperação de senha são capturadas na caixa de testes em desenvolvimento, CI e homologação, sem entrega externa; validar links e falhas com dados sintéticos. Entrega aos destinatários reais é reservada à configuração de produção",
+      "coverage": "partial",
+      "destinations": [
+        {
+          "source": "backend:test/app.test.ts",
+          "anchor": "rejects malformed configuration and external delivery"
+        },
+        {
+          "source": "e2e:tests/activation.spec.ts",
+          "anchor": "cadastro, e-mail, ativação explícita"
+        },
+        {
+          "source": "e2e:tests/access.spec.ts",
+          "anchor": "recuperação por e-mail redefine uma vez"
+        }
+      ],
+      "remaining": "Captura no CI/local é comprovada; a homologação real e seu controle de acesso dependem do provisionamento no TB-EN-006."
+    }
+  ]
+}

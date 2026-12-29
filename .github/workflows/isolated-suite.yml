@@ -1,0 +1,58 @@
+name: Isolated application suite
+on:
+  workflow_call:
+    inputs:
+      project:
+        required: true
+        type: string
+      browser:
+        required: true
+        type: string
+      suite:
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TB_E2E_TARGET: isolated
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Install selected browser
+        env:
+          TEST_BROWSER: ${{ inputs.browser }}
+        run: |
+          case "$TEST_BROWSER" in chromium|firefox|webkit) ;; *) exit 1 ;; esac
+          npx playwright install --with-deps "$TEST_BROWSER"
+      - name: Authenticate private registry
+        run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
+      - name: Start exact application combination
+        run: python3 scripts/stack.py up
+      - name: Real application journeys
+        env:
+          TEST_PROJECT: ${{ inputs.project }}
+          TEST_SUITE: ${{ inputs.suite }}
+        run: python3 scripts/run-suite.py "$TEST_PROJECT" "$TEST_SUITE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: mvp-evidence-${{ inputs.project }}-${{ inputs.suite }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
+      - name: Remove this test stack
+        if: always()
+        run: python3 scripts/stack.py down

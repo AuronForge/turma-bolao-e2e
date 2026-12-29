@@ -1,3 +1,4 @@
+import {mailLink as validatedMailLink,testTarget} from '../config/target.ts';
 import {test,expect,type APIRequestContext} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 async function activationLink(request:APIRequestContext,email:string){
@@ -7,7 +8,7 @@ async function activationLink(request:APIRequestContext,email:string){
     const message=(list.messages??[]).find((m:{To:{Address:string}[]})=>m.To.some(t=>t.Address===email));
     if(!message)return false;
     const detail=await (await request.get('/mailpit/api/v1/message/'+message.ID)).json();
-    link=detail.Text.match(/https:\/\/localhost:8443\/ativar#token=[A-Za-z0-9_-]{43}/)?.[0]??'';
+    link=validatedMailLink(detail.Text,testTarget().baseURL,'/ativar')??'';
     return !!link;
   },{timeout:10000}).toBe(true);
   return link;
