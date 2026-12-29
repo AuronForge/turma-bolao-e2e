@@ -681,7 +681,7 @@
     {
       "id": "E2E-043",
       "requirement": "Instruções de comunicação apontam para o WhatsApp do organizador; o teste não envia mensagem real",
-      "coverage": "partial",
+      "coverage": "mapped",
       "destinations": [
         {
           "source": "e2e:tests/participation.spec.ts",
@@ -690,9 +690,13 @@
         {
           "source": "frontend:src/ApportionmentsManager.tsx",
           "anchor": "Pagamentos dos prêmios e comunicação pelo WhatsApp são manuais"
+        },
+        {
+          "source": "e2e:tests/apportionments.spec.ts",
+          "anchor": "comunicação e pagamento dos prêmios permanecem manuais após a apuração"
         }
       ],
-      "remaining": "A indicação de fluxo manual na apuração está na interface; as instruções de WhatsApp são exercitadas no fluxo de participação, sem envio real."
+      "remaining": "Executar e revisar a combinação selecionada. Destino integrado acrescentado nesta etapa; o mapeamento não equivale a resultado de execução."
     },
     {
       "id": "E2E-044",
@@ -1105,7 +1109,7 @@
     {
       "id": "E2E-068",
       "requirement": "Falha no envio da ativação após gravar o cadastro preserva a mesma conta aguardando ativação; a tela orienta Reenviar ativação, respeitando os limites e a resposta genérica. Nova tentativa reutiliza a conta, e criar bolões permanece bloqueado até confirmar o e-mail",
-      "coverage": "partial",
+      "coverage": "mapped",
       "destinations": [
         {
           "source": "backend:test/mysql.integration.test.ts",
@@ -1118,9 +1122,13 @@
         {
           "source": "frontend:test/App.test.tsx",
           "anchor": "offers resend for a missing activation token"
+        },
+        {
+          "source": "e2e:tests/isolated/activation-delivery.spec.ts",
+          "anchor": "falha real de SMTP preserva a conta e o reenvio pela tela ativa a mesma identidade"
         }
       ],
-      "remaining": "Os destinos comprovam preservação da conta, resposta genérica e reenvio separadamente; falta o cenário integrado de falha SMTP de ativação seguida de reenvio pela tela."
+      "remaining": "Executar e revisar a combinação selecionada. Destino integrado acrescentado nesta etapa; o mapeamento não equivale a resultado de execução."
     },
     {
       "id": "TEC-001",

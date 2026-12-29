@@ -15,3 +15,5 @@ O fluxo de revisão e o demonstrativo histórico/vigente têm capturas a 390 px 
 O arquivo .ci/images.json fixa os digests publicados pelos checks correspondentes aos heads revisados. Cada job remove sua pilha no bloco always. Evidências, hashes e execuções estão no registro TB-US-009 do discovery.
 
 Rastreabilidade: E2E-030, 036–043, 054–057, além das verificações técnicas de regressão. A distribuição de cenários entre MariaDB, testes de interface e navegador está explicitada no discovery; esta entrega não encerra automaticamente habilitadores ou implantação.
+
+TB-EN-005 acrescenta o caso de comunicação/pagamento manual descrito em [activation-recovery.md](activation-recovery.md). O grupo payout passa a cinco casos e a regressão isolada atual contém 54. As contagens acima descrevem a entrega original da TB-US-009.

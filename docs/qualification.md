@@ -1,13 +1,13 @@
 # Perfis e qualificação — TB-EN-005
 
-O repertório contém 52 casos lógicos para as nove histórias. O CI dos PRs para develop seleciona 108 execuções em 18 pilhas: 52 em Chromium e 14 jornadas de participantes em cada perfil adicional. PRs para main ou acionamento manual full selecionam 184 execuções em 34 pilhas: três desktops completos e dois perfis móveis de participantes.
+O repertório contém 54 casos lógicos para as nove histórias. O CI dos PRs para develop seleciona 110 execuções em 18 pilhas: 54 em Chromium e 14 jornadas de participantes em cada perfil adicional. PRs para main ou acionamento manual full selecionam 190 execuções em 34 pilhas: três desktops completos e dois perfis móveis de participantes.
 
 ## Comandos
 
 | Uso | Comando | Configuração de ambiente |
 | --- | --- | --- |
-| Smoke Chromium isolado | npm run test:smoke | TB_E2E_TARGET=isolated; BASE_URL HTTPS em loopback, padrão https://localhost:8443 |
-| Cinco perfis em pilha isolada | npm run test:homologation | TB_E2E_TARGET=isolated |
+| Smoke Chromium isolado | npm run test:smoke | TB_E2E_TARGET=isolated, TB_E2E_ALLOW_MAIL_FAULT=true; BASE_URL HTTPS em loopback, padrão https://localhost:8443 |
+| Cinco perfis em pilha isolada | npm run test:homologation | TB_E2E_TARGET=isolated, TB_E2E_ALLOW_MAIL_FAULT=true |
 | Homologação autorizada | npm run test:homologation | TB_E2E_TARGET=homologation, HOMOLOGATION_ORIGIN, CF_ACCESS_CLIENT_ID e CF_ACCESS_CLIENT_SECRET |
 | Smoke não destrutivo de produção | npm run test:production | PRODUCTION_ORIGIN e CONFIRM_PRODUCTION_SMOKE=true |
 | Verificar políticas locais | npm run test:policy | Não requer navegador instalado nem servidor |
@@ -36,4 +36,8 @@ qualification.json exige sucesso da matriz e todos os resultados esperados, mesm
 
 A matriz completa pode ser acionada manualmente quando o workflow estiver disponível na branch padrão. Um resultado de PR não substitui homologação real. Uma repetição diagnóstica não aprova promoção; investigue e execute novamente a combinação completa.
 
-O [mapeamento](rastreabilidade.md) identifica cinco coberturas parciais. Os estados mapped/partial não são resultados de teste nem porcentagem de cobertura. Revisão e evidências consolidadas ficam no [discovery #23](https://github.com/AuronForge/turma-bolao-discovery/pull/23).
+O [mapeamento](rastreabilidade.md) identifica três coberturas parciais. Os estados mapped/partial não são resultados de teste nem porcentagem de cobertura. Revisão e evidências consolidadas ficam no [discovery #23](https://github.com/AuronForge/turma-bolao-discovery/pull/23).
+
+## Cenários de falha e comunicação
+
+[Recuperação SMTP e comunicação manual](activation-recovery.md) acrescenta dois casos. A falha exige autorização explícita e opera somente sobre o Mailpit do projeto descartável. Homologação remota exclui tests/isolated e coleta 187 casos, sem skipped artificiais. Produção continua coletando apenas seu smoke separado.
