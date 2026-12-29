@@ -4,6 +4,7 @@ import {promisify} from 'node:util';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const execute=promisify(execFile);
+const options={timeout:30000,maxBuffer:2*1024*1024,env:{...process.env,OMP_THREAD_LIMIT:'1'}};
 export type ReceiptImageData={id:string;issuedAt:string;issuedPaymentStatus:string;participant:{name:string;email:string;whatsApp:string};games:{numbers:number[]}[];totalCents:string;poolSnapshot:{modality:'MEGA_SENA'|'LOTOFACIL'|'QUINA';contestNumber:number;nickname?:string;drawAt:string;pricePerGameCents:string;sharingRule:'EQUAL_PER_PERSON'|'PROPORTIONAL_TO_PAID_GAMES';pixKey:string;pixBeneficiary:string;paymentDeadline:string;submissionDeadline:string;instructions?:string}};
 export type OcrText={text:string;identifiers:string};
 const readable=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[·•]/g,'-').replace(/\s/g,'');
@@ -21,8 +22,9 @@ export function compareReceiptText(ocr:OcrText,r:ReceiptImageData){
  field('issuedPaymentStatus',between('Comprovante de participação','Identificador:'),'Aguardando confirmação de pagamento');
  // A restricted recognition alphabet resolves OCR's 0/O and 1/l ambiguity for a hexadecimal UUID.
  // No fuzzy comparison or replacement of one legal hexadecimal value with another is allowed.
- const ids=ocr.identifiers.match(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/g)??[];
- assert.deepEqual(ids,[r.id.toLowerCase()],'PNG identifier differs from persisted receipt');checked.push('id');
+ const id=ocr.identifiers.toLowerCase().replace(/\s/g,'');
+ assert.match(id,/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/,'PNG identifier must be one exact UUID');
+ assert.equal(id,r.id.toLowerCase(),'PNG identifier differs from persisted receipt');checked.push('id');
  field('issuedAt',instant('Emitido em:'),date(r.issuedAt));assert.ok(text.includes('horarios:america/sao_paulo'),'Missing image timezone');checked.push('timezone');
  const modality=readable(labels[p.modality]),contest=text.match(new RegExp('horarios:america/sao_paulo(.*?)'+modality+'[-:]?concurso(\\d+)(?!\\d)'));
  field('nickname',contest?.[1],p.nickname||'Bolão da turma');field('modality/contestNumber',contest?.[2],String(p.contestNumber));field('drawAt',instant('Sorteio:'),date(p.drawAt));
@@ -38,12 +40,34 @@ export function compareReceiptText(ocr:OcrText,r:ReceiptImageData){
  return checked;
 }
 
+export function identifierRegion(tsv:string){
+ const lines=tsv.trimEnd().split('\n'),keys=lines.shift()!.split('\t');
+ const rows=lines.map(line=>Object.fromEntries(line.split('\t').map((v,i)=>[keys[i],v])));
+ const words=rows.filter(r=>r.level==='5'&&r.text),labels=words.filter(r=>r.text.toLowerCase().replace(/:$/,'')==='identificador');
+ assert.equal(labels.length,1,'Expected one visible identifier label');
+ const label=labels[0],values=words.filter(r=>r.block_num===label.block_num&&r.par_num===label.par_num&&r.line_num===label.line_num&&Number(r.left)>=Number(label.left)+Number(label.width));
+ assert.ok(values.length,'Missing visible identifier region');
+ const shapes=words.filter(r=>/^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$/i.test(r.text));
+ assert.ok(shapes.length<=1&&shapes.every(r=>values.includes(r)),'Unexpected UUID-shaped words outside the identifier field');
+ const page=rows.find(r=>r.level==='1')!;
+ const left=Math.max(0,Math.min(...values.map(r=>Number(r.left)))-12),top=Math.max(0,Math.min(...values.map(r=>Number(r.top)))-12);
+ const right=Math.min(Number(page.width),Math.max(...values.map(r=>Number(r.left)+Number(r.width)))+12),bottom=Math.min(Number(page.height),Math.max(...values.map(r=>Number(r.top)+Number(r.height)))+12);
+ const region={left,top,width:right-left,height:bottom-top};assert.ok(Object.values(region).every(Number.isSafeInteger)&&region.width>0&&region.height>0,'Invalid identifier region');return region;
+}
+export async function recognizeReceiptIdentifiers(path:string){
+ // Fixed pixel preprocessing, independent of the expected identifier. Never
+ // retry recognition modes or select text using the persisted value.
+ const {stdout:tsv}=await execute('tesseract',[path,'stdout','-l','eng','--psm','6','tsv'],options),region=identifierRegion(tsv);
+ const identifierPath=path+'.identifier.png';
+ await execute('convert',[path,'-crop',`${region.width}x${region.height}+${region.left}+${region.top}`,'+repage','-bordercolor','white','-border','20',identifierPath],options);
+ const {stdout:identifiers}=await execute('tesseract',[identifierPath,'stdout','-l','eng','--psm','7','-c','tessedit_char_whitelist=0123456789abcdefABCDEF-','-c','load_system_dawg=0','-c','load_freq_dawg=0'],options);
+ return {identifiers,identifierPath,region};
+}
 export async function inspectReceiptPng(path:string,r:ReceiptImageData){
- const options={timeout:30000,maxBuffer:2*1024*1024,env:{...process.env,OMP_THREAD_LIMIT:'1'}};
  const args=[path,'stdout','-l','eng','--psm','6'];
  const {stdout:text}=await execute('tesseract',args,options);
- const {stdout:identifiers}=await execute('tesseract',[...args,'-c','tessedit_char_whitelist=0123456789abcdef-'],options);
+ const {identifiers,identifierPath,region}=await recognizeReceiptIdentifiers(path);
  const checked=compareReceiptText({text,identifiers},r);
  const version=(await execute('tesseract',['--version'],options)).stdout.split('\n')[0];
- return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdef-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
+ return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region at native pixels; 20px white border; word dictionaries disabled',identifierPageSegmentationMode:7,engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
 }

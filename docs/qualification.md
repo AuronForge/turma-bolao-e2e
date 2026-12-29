@@ -36,7 +36,7 @@ qualification.json exige sucesso da matriz e todos os resultados esperados, mesm
 
 A matriz completa pode ser acionada manualmente quando o workflow estiver disponível na branch padrão. Um resultado de PR não substitui homologação real. Uma repetição diagnóstica não aprova promoção; investigue e execute novamente a combinação completa.
 
-O [mapeamento](rastreabilidade.md) identifica duas coberturas parciais. Os estados mapped/partial não são resultados de teste nem porcentagem de cobertura. Revisão e evidências consolidadas ficam no [discovery #23](https://github.com/AuronForge/turma-bolao-discovery/pull/23).
+O [mapeamento](rastreabilidade.md) identifica uma cobertura parcial (homologação real). Os estados mapped/partial não são resultados de teste nem porcentagem de cobertura. Revisão e evidências consolidadas ficam no [discovery #23](https://github.com/AuronForge/turma-bolao-discovery/pull/23).
 
 ## Cenários de falha e comunicação
 
@@ -44,4 +44,4 @@ O [mapeamento](rastreabilidade.md) identifica duas coberturas parciais. Os estad
 
 ## Conteúdo do PNG
 
-A suíte de participação requer Tesseract 5 com eng no PATH para [comparar os seis PNGs por perfil](receipt-ocr.md). O CI instala o leitor somente nesses cinco jobs. A matriz PR permanece com 110 execuções, incluindo 30 comparações de imagem. A contagem full e a coleta de homologação não aumentam. Falta de OCR ou divergência reprova o teste, sem fallback para comparação de metadados.
+A suíte de participação requer Tesseract 5 com eng e ImageMagick/convert no PATH para [comparar os seis PNGs por perfil](receipt-ocr.md). O CI instala os leitores nesses cinco jobs e em checks, que também executa 12 PNGs de regressão. A matriz PR permanece com 110 execuções, incluindo 30 comparações de imagem. A contagem full e a coleta de homologação não aumentam. Falta de OCR ou divergência reprova o teste, sem fallback para comparação de metadados.

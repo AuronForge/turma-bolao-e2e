@@ -45,6 +45,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:policy
+      - name: Install local OCR regression tools
+        run: sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng imagemagick
+      - run: npm run test:ocr
       - run: python3 -m unittest discover -s script-tests -v
       - run: python3 scripts/check-traceability.py
       - run: npx playwright test --list

@@ -39,7 +39,7 @@ jobs:
           npx playwright install --with-deps "$TEST_BROWSER"
       - name: Install local PNG text reader
         if: inputs.suite == 'participation'
-        run: sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+        run: sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng imagemagick
       - name: Authenticate private registry
         run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
       - name: Start exact application combination

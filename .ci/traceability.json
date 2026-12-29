@@ -1281,7 +1281,7 @@
     {
       "id": "TEC-009",
       "requirement": "Endpoints seguem o contrato documentado em OpenAPI; respostas de erro preservam `code`, `message`, `requestId` e erros em `fields` quando aplicável, permitindo tratamento consistente e correlação com logs sem expor dados de outros organizadores ou participantes",
-      "coverage": "partial",
+      "coverage": "mapped",
       "destinations": [
         {
           "source": "backend:test/app.test.ts",
@@ -1294,9 +1294,21 @@
         {
           "source": "backend:test/apportionments.integration.test.ts",
           "anchor": "requires Origin, CSRF, observed revision"
+        },
+        {
+          "source": "backend:test/openapi.test.ts",
+          "anchor": "compiles every component and operation schema"
+        },
+        {
+          "source": "backend:scripts/test-contract.mjs",
+          "anchor": "has no validated success"
+        },
+        {
+          "source": "backend:test/support/contract-app.ts",
+          "anchor": "OpenAPI exchanges must conform"
         }
       ],
-      "remaining": "A presença das 31 rotas e testes de respostas específicas não certifica conformidade integral de todos os schemas OpenAPI."
+      "remaining": "Gate OpenAPI exige sucesso e erro exercitados nas 31 operações e compila os 47 schemas. Status/entradas não exercitados não são certificados. Revisão cruzada de modelo e semântica continua no TB-EN-001."
     },
     {
       "id": "TEC-010",
