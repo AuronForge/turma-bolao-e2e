@@ -58,5 +58,23 @@
     "sourceRun": 52592010446,
     "sourceArtifact": 18175380947,
     "sourceHead": "417801974dfc9d96aae2f8dbea07d1a36af4d26e"
+  },
+  {
+    "file": "identifier-uppercase-0.png",
+    "receiptId": "fb897e06-65b2-4625-9794-ae7854678d83",
+    "sha256": "f8429841b5179ae4bf3273aaec345b6128ba41691277f4572630f1caf1a9fb11",
+    "source": "Local synthetic preflight; same renderer at backend b52171fd920a9591d13d470f329f0018a744e12c; ID selected before rendering"
+  },
+  {
+    "file": "identifier-uppercase-14.png",
+    "receiptId": "56e28afc-c1e9-4844-a417-3fc1e3cfd777",
+    "sha256": "f876fa7dd77d9c0b551a6ba5dcd795d565962804447cf773975156afc5cb39b8",
+    "source": "Local synthetic preflight; same renderer at backend b52171fd920a9591d13d470f329f0018a744e12c; ID selected before rendering"
+  },
+  {
+    "file": "identifier-uppercase-29.png",
+    "receiptId": "f7091d28-a1db-45c3-b3d4-6c2cb58f5e23",
+    "sha256": "7323368ab782e72e2546ab5c3a5029e5840304a635a8bfa446cda77fcda9c0eb",
+    "source": "Local synthetic preflight; same renderer at backend b52171fd920a9591d13d470f329f0018a744e12c; ID selected before rendering"
   }
 ]

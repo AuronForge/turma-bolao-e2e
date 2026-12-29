@@ -40,6 +40,7 @@ test('derives the raster region from a unique visible label, never from the expe
  for(const changed of [[head,page,value],[head,page,label,label,value],[head,page,label,value,value],[head,page,label]])assert.throws(()=>identifierRegion(changed.join('\n')));
 });
 test('compares every contractual image field and exact ordered game digits',()=>{const checked=compareReceiptText(ocr,receipt);assert.ok(checked.includes('participant'));assert.ok(checked.includes('instructions'));assert.ok(checked.includes('games'));});
+test('compares uppercase printed UUIDs with the same canonical persisted identity',()=>{assert.ok(compareReceiptText({...ocr,identifiers:receipt.id.toUpperCase()},receipt).includes('id'));});
 for(const key of ['id','issuedAt','issuedPaymentStatus','participant','games','totalCents','nickname','modality','contestNumber','drawAt','pricePerGameCents','sharingRule','pixKey','pixBeneficiary','paymentDeadline','submissionDeadline','instructions'])test('rejects a persisted mismatch in '+key,()=>{
  const changed=structuredClone(receipt),p=changed.poolSnapshot;
  switch(key){

@@ -13,7 +13,8 @@ for(const fixture of cases)test('reads exact persisted identifier from regressio
   const bytes=await readFile(source);assert.equal(createHash('sha256').update(bytes).digest('hex'),fixture.sha256);
   await copyFile(source,path);
   const {identifiers}=await recognizeReceiptIdentifiers(path);
-  const ids=identifiers.match(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/g)??[];
-  assert.deepEqual(ids,[fixture.receiptId]);
+  const id=identifiers.toLowerCase().replace(/\s/g,'');
+  assert.match(id,/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/);
+  assert.equal(id,fixture.receiptId);
  }finally{await rm(directory,{recursive:true,force:true});}
 });

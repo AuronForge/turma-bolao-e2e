@@ -2,7 +2,7 @@
 
 Os seis casos existentes de participação (um/dez jogos em Mega-Sena, Lotofácil e Quina) agora releem o comprovante em uma consulta privada da API após o envio. Essa resposta deve ser idêntica ao recibo retornado no registro. O resumo final da interface é comparado com seus dados: identidade, modalidade/concurso, jogos, total, regra, Pix, favorecido, prazo e instruções.
 
-O PNG baixado pela interface é processado pelo Tesseract local. Não são usados HTML, markup do renderer, metadados de texto embutidos ou serviço externo para inferir o conteúdo da imagem. O renderer do comprovante não é alterado pela validação. A combinação atual e a correção do logout estão no [pacote OpenAPI](openapi-conformance.md).
+O PNG baixado pela interface é processado pelo Tesseract local. Não são usados HTML, markup do renderer, metadados de texto embutidos ou serviço externo para inferir o conteúdo da imagem. O renderer apresenta o mesmo UUID em maiúsculas, preservando o valor canônico em minúsculas no JSON e no banco. A API aceita seus parâmetros UUID em qualquer caixa. A consulta privada dos seis cenários usa caixa alta e deve retornar o recibo original. A combinação atual e a correção do logout estão no [pacote OpenAPI](openapi-conformance.md).
 
 ## Dados comparados
 
@@ -24,7 +24,7 @@ Ausência de OCR, texto vazio, dado divergente, jogo ausente/duplicado/fora de o
 
 Instalar Tesseract 5, eng e ImageMagick com convert no PATH. Em Ubuntu, os pacotes são tesseract-ocr, tesseract-ocr-eng e imagemagick. O workflow instala esses pacotes nos jobs de participação e no job checks, que executa a regressão local de OCR. Depois de preparar a pilha isolada e o navegador conforme a qualificação, executar `npm run test:smoke` ou selecionar participation com scripts/run-suite.py. Homologação real continua exigindo seu destino e guardas próprios; instalar o leitor no runner não provisiona homologação.
 
-Os testes Node de comparação usam um texto literal independente e recibos alterados para provar a rejeição de divergências, inclusive preço, total, UUID, datas, contato, instruções e valores maiores que contêm o esperado como prefixo. Eles são executados por `npm run test:policy` junto das políticas anteriores. `npm run test:ocr` lê nove PNGs sintéticos congelados, com hashes e UUIDs esperados independentes do leitor: seis casos anteriores de modalidades/quantidades e três que reproduziam a confusão entre f/0/b no início do UUID, incluindo perda de um c no início após ampliação. As regressões usam os executáveis reais, sem serviço externo. Os testes Python de qualificação/guardas SMTP permanecem.
+Os testes Node de comparação usam um texto literal independente e recibos alterados para provar a rejeição de divergências, inclusive preço, total, UUID, datas, contato, instruções e valores maiores que contêm o esperado como prefixo. Eles são executados por `npm run test:policy` junto das políticas anteriores. `npm run test:ocr` lê 12 PNGs sintéticos congelados, com hashes e UUIDs esperados independentes do leitor: seis casos anteriores de modalidades/quantidades e três que reproduziam ambiguidades de reconhecimento e três exemplos da apresentação em maiúsculas. As regressões usam os executáveis reais, sem serviço externo. Os testes Python de qualificação/guardas SMTP permanecem.
 
 As contagens não mudam: 54 casos lógicos, 110 execuções em 18 pilhas no PR, full isolado 190 em 34 e homologação remota 187 coletados. No PR, são seis comparações de PNG em cada um dos cinco perfis, totalizando 30. Full/coleta não equivalem a execução integral.
 
