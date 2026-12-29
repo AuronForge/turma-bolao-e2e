@@ -364,5 +364,17 @@
     "anchors": [
       "OpenAPI exchanges must conform"
     ]
+  },
+  "backend:test/consistency.integration.test.ts": {
+    "repository": "AuronForge/turma-bolao-backend",
+    "ref": "aea0e040e58b7c951fa34dbf2209055c27993f20",
+    "path": "test/consistency.integration.test.ts",
+    "blobSha": "1ca4daf182abcd12be4128c4baa3c38a9a3b4019",
+    "anchors": [
+      "returns committed %s matching the locked revision",
+      "refuses to freeze a pending receipt committed after authorization",
+      "rejects session activity when its %s deadline passes",
+      "does not consume a %s link that expires"
+    ]
   }
 }
