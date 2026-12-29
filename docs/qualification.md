@@ -44,4 +44,4 @@ O [mapeamento](rastreabilidade.md) identifica uma cobertura parcial (homologaç�
 
 ## Conteúdo do PNG
 
-A suíte de participação requer Tesseract 5 com eng e ImageMagick/convert no PATH para [comparar os seis PNGs por perfil](receipt-ocr.md). O CI instala os leitores nesses cinco jobs e em checks, que também executa oito PNGs de regressão. A matriz PR permanece com 110 execuções, incluindo 30 comparações de imagem. A contagem full e a coleta de homologação não aumentam. Falta de OCR ou divergência reprova o teste, sem fallback para comparação de metadados.
+A suíte de participação requer Tesseract 5 com eng e ImageMagick/convert no PATH para [comparar os seis PNGs por perfil](receipt-ocr.md). O CI instala os leitores nesses cinco jobs e em checks, que também executa nove PNGs de regressão. A matriz PR permanece com 110 execuções, incluindo 30 comparações de imagem. A contagem full e a coleta de homologação não aumentam. Falta de OCR ou divergência reprova o teste, sem fallback para comparação de metadados.

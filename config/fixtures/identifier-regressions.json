@@ -50,5 +50,13 @@
     "receiptId": "381a78b1-e849-4b6e-b206-9932ed0da7d8",
     "sha256": "b984e65a4940e95e6523dd1da73096fcfd086db42cd14e77acaddc7e915b471c",
     "source": "Local synthetic preflight PNG from the original OCR implementation"
+  },
+  {
+    "file": "identifier-c9-10.png",
+    "receiptId": "c9d79731-6984-4352-9df6-8b3d11a1985a",
+    "sha256": "fb8a75796b6eb9a730b053f87045c91ef497e45cd72258ec2d7edd76db9941f0",
+    "sourceRun": 52592010446,
+    "sourceArtifact": 18175380947,
+    "sourceHead": "417801974dfc9d96aae2f8dbea07d1a36af4d26e"
   }
 ]
