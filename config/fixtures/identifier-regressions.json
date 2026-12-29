@@ -1,0 +1,54 @@
+[
+  {
+    "file": "identifier-fb-1.png",
+    "receiptId": "fb897e06-65b2-4625-9794-ae7854678d83",
+    "sha256": "d58b193e995b0063f103cc58230c2893d8a0c03f78b5349d77c4f439bd487b46",
+    "sourceRun": 52589845620,
+    "sourceArtifact": 18175060586,
+    "sourceHead": "5f593be6f417bb6512b4b1f3e8eeae82f5129d67"
+  },
+  {
+    "file": "identifier-fb-10.png",
+    "receiptId": "fb6ab4b5-07e0-41e9-b782-5c4378d6b641",
+    "sha256": "82c9162becdce665faeaf4e69b8ee831ff09eb921b78ed5c4142d7fd2979d4f3",
+    "sourceRun": 52589845620,
+    "sourceArtifact": 18175060586,
+    "sourceHead": "5f593be6f417bb6512b4b1f3e8eeae82f5129d67"
+  },
+  {
+    "file": "LOTOFACIL-1.png",
+    "receiptId": "299c4383-18e1-4b1c-bc65-7f175bd789fa",
+    "sha256": "a50bfa214dc945b546838633158304f24e2420286973e7f0dde5b6d9e6d931aa",
+    "source": "Local synthetic preflight PNG from the original OCR implementation"
+  },
+  {
+    "file": "LOTOFACIL-10.png",
+    "receiptId": "7762dc2b-8740-4dd9-b3c8-8cedf3a83ba1",
+    "sha256": "bb5d63a74ffd7ff4031cda8c99de44b6a71739fa402a1853a9fcee0de32a10c4",
+    "source": "Local synthetic preflight PNG from the original OCR implementation"
+  },
+  {
+    "file": "MEGA_SENA-1.png",
+    "receiptId": "661f61b3-9e75-4628-b01b-ab850d67ff7e",
+    "sha256": "9a074da11d0ed86da899d455400241304abf7b46903ac51784d2d65c56b5a260",
+    "source": "Local synthetic preflight PNG from the original OCR implementation"
+  },
+  {
+    "file": "MEGA_SENA-10.png",
+    "receiptId": "0d371ec2-e6ca-4b56-9d42-a7d5311c5c0a",
+    "sha256": "50ddbfb2671b37fc20fc2ce8d02d1a7b7e24994b5f18041b3300918aeccab577",
+    "source": "Local synthetic preflight PNG from the original OCR implementation"
+  },
+  {
+    "file": "QUINA-1.png",
+    "receiptId": "998d6fc4-c01c-49bb-8a23-d0f3892da443",
+    "sha256": "3691b3871dee63925049506d9a5d7186b3db810b038deb30557d93e0c0e16f9c",
+    "source": "Local synthetic preflight PNG from the original OCR implementation"
+  },
+  {
+    "file": "QUINA-10.png",
+    "receiptId": "381a78b1-e849-4b6e-b206-9932ed0da7d8",
+    "sha256": "b984e65a4940e95e6523dd1da73096fcfd086db42cd14e77acaddc7e915b471c",
+    "source": "Local synthetic preflight PNG from the original OCR implementation"
+  }
+]

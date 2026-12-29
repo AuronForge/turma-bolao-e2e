@@ -17,3 +17,5 @@ A jornada de acesso exige 403 ao repetir logout sem CSRF e 204 ao repetir com o 
 ## Limites
 
 `mapped` identifica um destino executável para TEC-009. Não certifica todas as entradas, combinações, status não exercitados ou semântica do modelo. A revisão cruzada de modelo/transações continua no TB-EN-001. TEC-010 permanece parcial até captura e controle de acesso na homologação real, dependentes do TB-EN-006. TB-EN-005 continua em andamento, sem crédito parcial de pontos, e a entrega não implanta ambientes.
+
+A qualificação encontrou instabilidade da leitura do UUID no OCR anterior. O mesmo PR acrescenta o recorte rasterizado independente do valor esperado e oito PNGs de regressão, conforme [OCR](receipt-ocr.md). A comparação permanece exata e falhas/instabilidade continuam bloqueando o gate.
