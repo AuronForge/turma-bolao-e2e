@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit",
     "test:smoke": "playwright test --project=chromium",
     "test": "playwright test",
-    "test:policy": "node --experimental-strip-types --test config/policy.test.ts",
+    "test:policy": "node --experimental-strip-types --test config/policy.test.ts config/receipt-ocr.test.ts",
     "test:homologation": "playwright test --config=playwright.homologation.config.ts",
     "test:production": "playwright test --config=playwright.production.config.ts"
   },

@@ -353,7 +353,7 @@
     {
       "id": "E2E-023",
       "requirement": "Após concluir, resumo e PNG correspondem ao envio persistido e apresentam Aguardando confirmação de pagamento; validar geração e legibilidade com 1 e 10 jogos nas três modalidades, quando o limite do bolão permitir",
-      "coverage": "partial",
+      "coverage": "mapped",
       "destinations": [
         {
           "source": "backend:test/receipt-image.test.ts",
@@ -362,9 +362,17 @@
         {
           "source": "e2e:tests/participation.spec.ts",
           "anchor": "jogos: revisão, registro real e PNG"
+        },
+        {
+          "source": "e2e:tests/support/receipt-ocr.ts",
+          "anchor": "export function compareReceiptText"
+        },
+        {
+          "source": "e2e:config/receipt-ocr.test.ts",
+          "anchor": "rejects longer wrong values that contain an expected substring"
         }
       ],
-      "remaining": "A comparação automatizada do texto rasterizado do PNG com todos os campos persistidos ainda não existe; geração, dimensões, resumo e capturas visuais são cobertos."
+      "remaining": "Comparação OCR dos campos contratuais do PNG contra recibo relido da API, com normalização documentada. Executar e revisar a combinação; mapeamento não equivale a resultado ou certificação universal de tipografia."
     },
     {
       "id": "E2E-024",
