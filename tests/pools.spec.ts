@@ -1,9 +1,11 @@
+import {mailLink as validatedMailLink} from '../config/target.ts';
+import {newTestContext} from './support/context.ts';
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 const password='Synthetic1!';
 async function account(request:APIRequestContext,origin:string){
  const email='pools-'+randomUUID()+'@example.test';expect((await request.post('/api/v1/auth/registrations',{headers:{Origin:origin},data:{name:'Organizador de teste',email,password,passwordConfirmation:password}})).status()).toBe(202);
- let token='';await expect.poll(async()=>{const list=await (await request.get('/mailpit/api/v1/messages')).json();const m=(list.messages??[]).find((v:{To:{Address:string}[]})=>v.To.some(t=>t.Address===email));if(!m)return false;const detail=await (await request.get('/mailpit/api/v1/message/'+m.ID)).json();const link=detail.Text.match(/https:\/\/localhost:8443\/ativar#token=[A-Za-z0-9_-]{43}/)?.[0];if(link)token=new URLSearchParams(new URL(link).hash.slice(1)).get('token')!;return !!token;},{timeout:10000}).toBe(true);
+ let token='';await expect.poll(async()=>{const list=await (await request.get('/mailpit/api/v1/messages')).json();const m=(list.messages??[]).find((v:{To:{Address:string}[]})=>v.To.some(t=>t.Address===email));if(!m)return false;const detail=await (await request.get('/mailpit/api/v1/message/'+m.ID)).json();const link=validatedMailLink(detail.Text,origin,'/ativar');if(link)token=new URLSearchParams(new URL(link).hash.slice(1)).get('token')!;return !!token;},{timeout:10000}).toBe(true);
  expect((await request.post('/api/v1/auth/activations',{headers:{Origin:origin},data:{token}})).status()).toBe(204);return email;
 }
 async function enter(page:Page,email:string){await page.goto('/entrar');await page.getByLabel('E-mail',{exact:true}).fill(email);await page.getByLabel('Senha',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();}
@@ -24,7 +26,7 @@ test('@smoke conflito entre abas preserva os campos locais e exige revisão ante
 test('@smoke organizadores isolados, rascunhos parciais e validação no servidor',async({page,request,browser,baseURL})=>{
  await enter(page,await account(request,baseURL!));const api=page.context().request,h=await headers(page,baseURL!);const first=await api.post('/api/v1/pools',{headers:h,data:{nickname:'Privado'}});expect(first.status()).toBe(201);const pool=await first.json(),tag=first.headers().etag;
  for(const body of [{maxGamesPerSubmission:11},{organizerId:'injected'},{entryStatus:'OPEN'},{pricePerGameCents:'1.23'}])expect((await api.post('/api/v1/pools',{headers:h,data:body})).status()).toBe(422);
- const email=await account(request,baseURL!);const other=await browser.newContext({baseURL,ignoreHTTPSErrors:true});
+ const email=await account(request,baseURL!);const other=await newTestContext(browser,{baseURL,ignoreHTTPSErrors:true});
  try{
   const login=await other.request.post('/api/v1/auth/session',{headers:{Origin:baseURL!},data:{email,password}});expect(login.status()).toBe(200);const ownerHeaders={Origin:baseURL!,'X-CSRF-Token':(await login.json()).csrfToken};const missing=await other.request.get('/api/v1/pools/'+randomUUID());const a=await other.request.get('/api/v1/pools/'+pool.id),b=await other.request.patch('/api/v1/pools/'+pool.id,{headers:{...ownerHeaders,'If-Match':tag},data:{nickname:'Outro'}}),c=await other.request.get('/api/v1/pools/'+pool.id+'/history');for(const result of [a,b,c]){expect(result.status()).toBe(404);expect((await result.json()).message).toBe((await missing.json()).message);}
   const mine=await other.request.get('/api/v1/pools');expect((await mine.json()).items).toEqual([]);expect((await (await api.get('/api/v1/pools/'+pool.id)).json()).configuration.nickname).toBe('Privado');

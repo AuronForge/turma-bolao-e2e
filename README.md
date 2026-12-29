@@ -4,7 +4,9 @@ Testes ponta a ponta da solução integrada. Produto da AuronForge para gestão 
 
 ## Estado atual
 
-Smoke Playwright/TypeScript para TB-US-001: cadastro com e-mail capturado, ativação explícita de uso único, validação de senha e limites de reenvio. A execução Chromium usa a aplicação real e versões imutáveis de backend, frontend e infraestrutura. Veja [Cadastro/ativação](docs/registration.md) e [Acesso/recuperação](docs/access.md). A TB-US-003 acrescenta [configuração, concorrência e isolamento](docs/pools.md), totalizando nove cenários integrados. A TB-US-004 adiciona [abertura e página pública](docs/public-pools.md), chegando a 13 cenários. A TB-US-005 acrescenta [participação e PNG](docs/participation.md), totalizando 23 casos. A TB-US-006 acrescenta [conferência privada de pagamentos](docs/payments.md), chegando a 30. A TB-US-007 acrescenta [cancelamento geral](docs/cancellation.md), totalizando 35. A TB-US-008 acrescenta [conferência e versões](docs/conference.md), chegando a 42.
+Playwright/TypeScript cobre as nove histórias com 52 casos lógicos. A [qualificação](docs/qualification.md) acrescenta Chromium/Firefox/WebKit e dois perfis móveis, controles de destino e recibo da combinação. PRs para develop executam 108 casos; a matriz completa para release/acionamento manual possui 184. Integração usa aplicações reais e digests imutáveis em pilhas isoladas.
+
+O [inventário dos 68 cenários e dez verificações](docs/rastreabilidade.md) mantém cinco coberturas parciais explícitas. Homologação real e smoke de produção exigem configuração própria e não são certificados pelo CI isolado.
 
 ## Responsabilidades previstas
 
@@ -13,7 +15,7 @@ Smoke Playwright/TypeScript para TB-US-001: cadastro com e-mail capturado, ativa
 - Usar dados sintéticos e ambientes isolados.
 - Gerar evidências das execuções e documentar os pré-requisitos.
 
-As responsabilidades orientam o escopo do repositório. A regressão atual cobre cadastro/ativação, acesso/recuperação, configuração e publicação de bolões. Participação/PNG fazem parte da regressão atual; a conferência é validada na TB-US-006; cancelamento geral é validado na TB-US-007; composição é validada na TB-US-008; apuração/rateio seguem no backlog.
+As responsabilidades orientam o escopo do repositório. A regressão atual cobre cadastro/ativação, acesso/recuperação, configuração e publicação de bolões. Participação/PNG fazem parte da regressão atual; a conferência é validada na TB-US-006; cancelamento geral é validado na TB-US-007; composição é validada na TB-US-008; apuração/rateio estão integrados na TB-US-009.
 
 ## Repositórios da solução
 

@@ -1,0 +1,12 @@
+{
+  "core":{"args":["tests/access.spec.ts","tests/activation.spec.ts","tests/pools.spec.ts"],"cases":9},
+  "public":{"args":["tests/public-pools.spec.ts"],"cases":4},
+  "participation":{"args":["tests/participation.spec.ts"],"cases":10},
+  "payments":{"args":["tests/payments.spec.ts"],"cases":7},
+  "cancellation":{"args":["tests/cancellation.spec.ts"],"cases":5},
+  "conference":{"args":["tests/conference.spec.ts","--grep","@conference"],"cases":4},
+  "versions":{"args":["tests/conference.spec.ts","--grep","@versions"],"cases":3},
+  "payout":{"args":["tests/apportionments.spec.ts","--grep","@payout "],"cases":4},
+  "results":{"args":["tests/apportionments.spec.ts","--grep","@results"],"cases":3},
+  "payout-history":{"args":["tests/apportionments.spec.ts","--grep","@payout-history"],"cases":3}
+}

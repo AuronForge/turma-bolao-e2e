@@ -1,3 +1,5 @@
+import {mailLink as validatedMailLink,testTarget} from '../config/target.ts';
+import {newTestContext} from './support/context.ts';
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 const password='Synthetic1!';
@@ -8,7 +10,7 @@ async function mailLink(request:APIRequestContext,email:string,path:string){
     for(const message of list.messages??[]){
       if(!message.To.some((t:{Address:string})=>t.Address===email))continue;
       const detail=await (await request.get('/mailpit/api/v1/message/'+message.ID)).json();
-      const candidate=detail.Text.match(/https:\/\/localhost:8443\/(ativar|redefinir)#token=[A-Za-z0-9_-]{43}/)?.[0];
+      const candidate=validatedMailLink(detail.Text,testTarget().baseURL,path);
       if(candidate&&new URL(candidate).pathname===path){link=candidate;return true;}
     }
     return false;
@@ -33,7 +35,7 @@ test('@smoke login, cookie seguro, restauração sem atividade e logout',async({
 });
 test('@smoke recuperação por e-mail redefine uma vez e revoga todas as sessões',async({page,request,browser,baseURL})=>{
   const email=await active(request,baseURL!);await enter(page,email);await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();
-  const other=await browser.newContext({baseURL,ignoreHTTPSErrors:true});
+  const other=await newTestContext(browser,{baseURL,ignoreHTTPSErrors:true});
   try{
     expect((await other.request.post('/api/v1/auth/session',{headers:{Origin:baseURL!},data:{email,password}})).status()).toBe(200);
     await page.goto('/recuperar');await page.getByLabel('E-mail de recuperação').fill(email);await page.getByRole('button',{name:'Enviar instruções'}).click();await expect(page.getByRole('heading',{name:'Confira seu e-mail'})).toBeVisible();

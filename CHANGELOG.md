@@ -19,3 +19,10 @@
 - Dez cenários adicionais sobre aplicações reais, separados em três grupos.
 - Revisão e demonstrativo no celular, correções históricas, conflito e perda de resposta.
 - Digests exatos de backend/frontend verificados pelo CI.
+
+## TB-EN-005 — Perfis e qualificação
+
+- Cinco projetos de navegador/emulação; matrizes de PR e regressão completa isolada.
+- Controles de destino, Access/marcador de homologação e smoke separado de produção apenas com GETs.
+- Rastreabilidade de 78 itens com cinco coberturas parciais explícitas.
+- Reprovação de instabilidade e recibo que exige execução completa da mesma combinação.
