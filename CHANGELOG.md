@@ -13,3 +13,9 @@
 - Configurações básicas de Git e editor.
 - Orientações de contribuição e modelo de pull request.
 - Branches `main` e `develop`.
+
+## TB-US-009 — Apuração e rateio
+
+- Dez cenários adicionais sobre aplicações reais, separados em três grupos.
+- Revisão e demonstrativo no celular, correções históricas, conflito e perda de resposta.
+- Digests exatos de backend/frontend verificados pelo CI.

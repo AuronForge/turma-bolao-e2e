@@ -26,6 +26,12 @@ jobs:
             tests: tests/conference.spec.ts --grep @conference
           - suite: versions
             tests: tests/conference.spec.ts --grep @versions
+          - suite: payout
+            tests: tests/apportionments.spec.ts --grep '@payout '
+          - suite: results
+            tests: tests/apportionments.spec.ts --grep @results
+          - suite: payout-history
+            tests: tests/apportionments.spec.ts --grep @payout-history
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:

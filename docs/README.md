@@ -7,3 +7,5 @@ Solução iniciada do zero, com repositórios separados de backend, frontend, in
 Os cenários implementados cobrem parte da matriz candidata do discovery. As demais histórias e a regressão completa nos três navegadores continuam no backlog.
 
 - [Configuração dos bolões — TB-US-003](pools.md): três casos adicionais, totalizando nove cenários integrados.
+
+- [Apuração e rateio — TB-US-009](apportionments.md): dez jornadas adicionais e histórico de cálculos.
