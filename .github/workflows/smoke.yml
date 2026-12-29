@@ -22,6 +22,10 @@ jobs:
             tests: tests/payments.spec.ts
           - suite: cancellation
             tests: tests/cancellation.spec.ts
+          - suite: conference
+            tests: tests/conference.spec.ts --grep @conference
+          - suite: versions
+            tests: tests/conference.spec.ts --grep @versions
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
