@@ -11,9 +11,9 @@ class GateTests(unittest.TestCase):
             p=self.root/(x['project']+'-'+x['suite']);p.mkdir();count=self.suites[x['suite']]['cases'];c={'project':x['project'],'suite':x['suite'],'expectedCases':count,'testCommit':'commit','runId':'123','images':self.images,'combinationSha256':self.digest,'target':'isolated','exitCode':0};(p/'qualification-context.json').write_text(json.dumps(c));(p/'results.json').write_text(json.dumps({'stats':{'expected':count,'unexpected':0,'flaky':0,'skipped':0},'errors':[],'suites':[{'specs':[{'tests':[{'projectName':x['project'],'expectedStatus':'passed','status':'expected','results':[{'status':'passed'}]} for _ in range(count)]}]}]}))
         return next(self.root.rglob('qualification-context.json'))
     def test_clean_pr(self):
-        self.prepare();r=q.qualify(self.root,'pr','commit','123');self.assertEqual((r['passedCases'],r['suites']),(108,18));self.assertFalse(r['productionOrHomologationCertified'])
+        self.prepare();r=q.qualify(self.root,'pr','commit','123');self.assertEqual((r['passedCases'],r['suites']),(110,18));self.assertFalse(r['productionOrHomologationCertified'])
     def test_clean_full(self):
-        self.prepare('full');r=q.qualify(self.root,'full','commit','123');self.assertEqual((r['passedCases'],r['suites']),(184,34))
+        self.prepare('full');r=q.qualify(self.root,'full','commit','123');self.assertEqual((r['passedCases'],r['suites']),(190,34))
     def test_missing_context(self):
         p=self.prepare();p.unlink()
         with self.assertRaises(ValueError):q.qualify(self.root,'pr','commit','123')

@@ -12,3 +12,5 @@ Os cenários implementados cobrem parte da matriz candidata do discovery. As nov
 
 - [Perfis e qualificação — TB-EN-005](qualification.md): destinos, comandos, gates e evidências.
 - [Rastreabilidade dos 78 itens](rastreabilidade.md): destinos por camada e coberturas parciais.
+
+- [Recuperação SMTP e comunicação manual](activation-recovery.md): falha real na pilha descartável, reenvio pela tela e orientação na apuração.

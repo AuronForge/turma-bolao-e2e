@@ -26,3 +26,10 @@
 - Controles de destino, Access/marcador de homologação e smoke separado de produção apenas com GETs.
 - Rastreabilidade de 78 itens com cinco coberturas parciais explícitas.
 - Reprovação de instabilidade e recibo que exige execução completa da mesma combinação.
+
+## TB-EN-005 — Recuperação SMTP e comunicação manual
+
+- Falha real de SMTP, conta preservada e reenvio/ativação/login pelas telas com o intervalo real.
+- Helper restrito à pilha descartável e sete testes de guardas.
+- Comunicação e pagamento manuais na apuração, contato validado sem envio real.
+- 54 casos isolados, seleção PR de 110 e full de 190. Homologação remota coleta 187 e exclui a falha. Três coberturas parciais continuam abertas.

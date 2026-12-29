@@ -161,7 +161,8 @@
       "não duplica organizador ou resíduo",
       "sem elegíveis",
       "sem premiação mantém parcelas e resíduo zero",
-      "valida valores negativos ou sem prêmio positivo"
+      "valida valores negativos ou sem prêmio positivo",
+      "comunicação e pagamento dos prêmios permanecem manuais após a apuração"
     ]
   },
   "backend:test/payments.integration.test.ts": {
@@ -305,6 +306,15 @@
     "blobSha": "7e954ebb752a1d0011ad93d52be066d79cb10ed1",
     "anchors": [
       "127.0.0.1:${TB_HTTPS_PORT"
+    ]
+  },
+  "e2e:tests/isolated/activation-delivery.spec.ts": {
+    "repository": "AuronForge/turma-bolao-e2e",
+    "ref": "self",
+    "path": "tests/isolated/activation-delivery.spec.ts",
+    "blobSha": null,
+    "anchors": [
+      "falha real de SMTP preserva a conta e o reenvio pela tela ativa a mesma identidade"
     ]
   }
 }
