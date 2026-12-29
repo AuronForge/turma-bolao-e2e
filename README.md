@@ -43,3 +43,7 @@ Execute `npm ci`, `npm run lint` e `npm run typecheck`. Com Docker/Compose e lei
 - `hotfix/<id>-<descricao>`: correções urgentes, quando necessárias.
 
 O fluxo usa merge commit em todos os PRs; trabalho novo parte de `develop` e atualiza o PR aberto da mesma história. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
+
+## Apuração e rateio (TB-US-009)
+
+[Dez jornadas adicionais](docs/apportionments.md) cobrem as três modalidades, divisão igual/proporcional, resíduo, Sem premiação, histórico, reabertura e recuperação após falha de resposta. A regressão completa contém 52 casos em dez grupos isolados.
