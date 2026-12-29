@@ -31,7 +31,8 @@ test('@smoke login, cookie seguro, restauração sem atividade e logout',async({
   expect((await api.post('/api/v1/auth/session/activity',{headers:{Origin:baseURL!}})).status()).toBe(403);
   const touch=await api.post('/api/v1/auth/session/activity',{headers:{Origin:baseURL!,'X-CSRF-Token':restored.csrfToken}});expect(touch.status()).toBe(200);expect((await touch.json()).expiresAt).toBe(before.expiresAt);
   await page.getByRole('button',{name:'Sair da conta'}).click();await expect(page.getByRole('heading',{name:'Entre na sua conta'})).toBeVisible();expect((await api.get('/api/v1/auth/session')).status()).toBe(401);
-  expect((await api.delete('/api/v1/auth/session',{headers:{Origin:baseURL!}})).status()).toBe(204);
+  expect((await api.delete('/api/v1/auth/session',{headers:{Origin:baseURL!}})).status()).toBe(403);
+  expect((await api.delete('/api/v1/auth/session',{headers:{Origin:baseURL!,'X-CSRF-Token':restored.csrfToken}})).status()).toBe(204);
 });
 test('@smoke recuperação por e-mail redefine uma vez e revoga todas as sessões',async({page,request,browser,baseURL})=>{
   const email=await active(request,baseURL!);await enter(page,email);await expect(page.getByRole('heading',{name:'Sua conta',exact:true})).toBeVisible();

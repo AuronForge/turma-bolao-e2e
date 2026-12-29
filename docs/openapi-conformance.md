@@ -12,6 +12,8 @@ Os testes validam schemas aninhados, parâmetros, cabeçalhos, tipos, formatos, 
 
 O relatório do backend é independente do recibo da qualificação E2E. A qualificação não reexecuta os testes externos usando o token do E2E; valida os destinos congelados e executa suas próprias jornadas com a imagem indicada. Conferir ambas as evidências, sem confundir seus commits.
 
+A jornada de acesso exige 403 ao repetir logout sem CSRF e 204 ao repetir com o token obtido anteriormente, depois da sessão encerrada. A saída pela interface permanece coberta na mesma jornada. São novas asserções no cenário existente, sem aumento da contagem de casos.
+
 ## Limites
 
 `mapped` identifica um destino executável para TEC-009. Não certifica todas as entradas, combinações, status não exercitados ou semântica do modelo. A revisão cruzada de modelo/transações continua no TB-EN-001. TEC-010 permanece parcial até captura e controle de acesso na homologação real, dependentes do TB-EN-006. TB-EN-005 continua em andamento, sem crédito parcial de pontos, e a entrega não implanta ambientes.
