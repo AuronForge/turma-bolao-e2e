@@ -32,11 +32,13 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install selected browser
-        timeout-minutes: 5
+        timeout-minutes: 8
         env:
           TEST_BROWSER: ${{ inputs.browser }}
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "60000"
         run: |
           case "$TEST_BROWSER" in chromium|firefox|webkit) ;; *) exit 1 ;; esac
+          printf '%s\n' 'Acquire::Retries "2";' 'Acquire::http::Timeout "30";' 'Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-turmabolao-network >/dev/null
           npx playwright install --with-deps "$TEST_BROWSER"
       - name: Install local PNG text reader
         timeout-minutes: 3
