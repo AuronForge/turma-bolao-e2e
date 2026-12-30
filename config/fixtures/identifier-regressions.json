@@ -76,5 +76,20 @@
     "receiptId": "f7091d28-a1db-45c3-b3d4-6c2cb58f5e23",
     "sha256": "7323368ab782e72e2546ab5c3a5029e5840304a635a8bfa446cda77fcda9c0eb",
     "source": "Local synthetic preflight; same renderer at backend b52171fd920a9591d13d470f329f0018a744e12c; ID selected before rendering"
+  },
+  {
+    "file": "identifier-repeated-zero.png",
+    "receiptId": "b00060bc-2bc6-440c-b7c4-5e323c2178d6",
+    "sha256": "5a17a9964eb25b284172726dfdf21f1e057e5f075234ab46bc2e68df4345ca55",
+    "sourceRun": 52635150431,
+    "sourceArtifact": 18245756359,
+    "sourceHead": "57adbafcaa19f13499416f734e4bcc9b98cd0516"
+  },
+  {
+    "file": "identifier-zero-after-cc.png",
+    "receiptId": "cc0becfb-da30-4e07-ae91-e8cc52673191",
+    "sha256": "64eb94d7976b3c24dc8948624aa20a23cf89b8e448b86e262824c9f2a0fd4f51",
+    "sourceRun": 52635150431,
+    "source": "chromium-3.png in retained qualified participation artifact"
   }
 ]

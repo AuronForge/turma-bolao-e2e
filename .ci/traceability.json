@@ -34,6 +34,10 @@
         {
           "source": "e2e:tests/activation.spec.ts",
           "anchor": "link de uso único"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "does not consume a %s link that expires"
         }
       ],
       "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
@@ -66,6 +70,10 @@
         {
           "source": "backend:test/access.integration.test.ts",
           "anchor": "invalidates the earlier reset link"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "does not consume a %s link that expires"
         }
       ],
       "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
@@ -86,6 +94,10 @@
         {
           "source": "e2e:tests/access.spec.ts",
           "anchor": "login, cookie seguro"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "rejects session activity when its %s deadline passes"
         }
       ],
       "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
@@ -1202,6 +1214,14 @@
         {
           "source": "backend:test/conference.integration.test.ts",
           "anchor": "serializes cancellation against finalization"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "returns committed %s matching the locked revision"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "refuses to freeze a pending receipt committed after authorization"
         }
       ],
       "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."
@@ -1274,6 +1294,14 @@
         {
           "source": "backend:test/participations.integration.test.ts",
           "anchor": "checks the current clock after a public submission waits"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "rejects session activity when its %s deadline passes"
+        },
+        {
+          "source": "backend:test/consistency.integration.test.ts",
+          "anchor": "does not consume a %s link that expires"
         }
       ],
       "remaining": "Revisar aderência funcional e executar a combinação selecionada; o mapeamento não é resultado de execução."

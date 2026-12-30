@@ -60,8 +60,26 @@ export async function recognizeReceiptIdentifiers(path:string){
  const {stdout:tsv}=await execute('tesseract',[path,'stdout','-l','eng','--psm','6','tsv'],options),region=identifierRegion(tsv);
  const identifierPath=path+'.identifier.png';
  await execute('convert',[path,'-crop',`${region.width}x${region.height}+${region.left}+${region.top}`,'+repage','-bordercolor','white','-border','20',identifierPath],options);
- const {stdout:identifiers}=await execute('tesseract',[identifierPath,'stdout','-l','eng','--psm','7','-c','tessedit_char_whitelist=0123456789abcdefABCDEF-','-c','load_system_dawg=0','-c','load_freq_dawg=0'],options);
- return {identifiers,identifierPath,region};
+ // Separate occupied raster columns with fixed whitespace. This prevents the OCR
+ // line model from collapsing repeated zeros; glyph pixels and order are retained.
+ // Neither segmentation nor spacing receives the persisted identifier.
+ const width=region.width+40,height=region.height+40;
+ const {stdout:pixels}=await execute('convert',[identifierPath,'-alpha','off','-depth','8','rgb:-'],{...options,encoding:'buffer'});
+ assert.equal(pixels.length,width*height*3,'Unexpected identifier raster size');
+ const columns:{left:number;width:number}[]=[];let start=-1;
+ for(let x=0;x<=width;x++){
+  let occupied=false;
+  if(x<width)for(let y=0;y<height;y++){const at=(y*width+x)*3;if(Math.min(pixels[at],pixels[at+1],pixels[at+2])<255){occupied=true;break;}}
+  if(occupied&&start<0)start=x;
+  if(!occupied&&start>=0){columns.push({left:start,width:x-start});start=-1;}
+ }
+ assert.ok(columns.length>0&&columns.length<=128,'Invalid visible identifier columns');
+ const spacedPath=identifierPath+'.spaced.png',args=[identifierPath];
+ for(const c of columns)args.push('(','-clone','0','-gravity','NorthWest','-crop',`${c.width}x${height}+${c.left}+0`,'+repage','-background','white','-gravity','East','-splice','4x0',')');
+ args.push('-delete','0','-gravity','NorthWest','+append','-bordercolor','white','-border','20x0',spacedPath);
+ await execute('convert',args,options);
+ const {stdout:identifiers}=await execute('tesseract',[spacedPath,'stdout','-l','eng','--psm','7','-c','tessedit_char_whitelist=0123456789abcdefABCDEF-','-c','load_system_dawg=0','-c','load_freq_dawg=0'],options);
+ return {identifiers,identifierPath:spacedPath,region};
 }
 export async function inspectReceiptPng(path:string,r:ReceiptImageData){
  const args=[path,'stdout','-l','eng','--psm','6'];
@@ -69,5 +87,5 @@ export async function inspectReceiptPng(path:string,r:ReceiptImageData){
  const {identifiers,identifierPath,region}=await recognizeReceiptIdentifiers(path);
  const checked=compareReceiptText({text,identifiers},r);
  const version=(await execute('tesseract',['--version'],options)).stdout.split('\n')[0];
- return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region at native pixels; 20px white border; word dictionaries disabled',identifierPageSegmentationMode:7,engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
+ return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region; native glyph columns separated by 4px; 20px white outer border; word dictionaries disabled',identifierGlyphSpacingPx:4,identifierPageSegmentationMode:7,engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
 }
