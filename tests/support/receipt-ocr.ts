@@ -75,7 +75,7 @@ export async function recognizeReceiptIdentifiers(path:string){
  }
  assert.ok(columns.length>0&&columns.length<=128,'Invalid visible identifier columns');
  const spacedPath=identifierPath+'.spaced.png',args=[identifierPath];
- for(const c of columns)args.push('(','-clone','0','-gravity','NorthWest','-crop',`${c.width}x${height}+${c.left}+0`,'+repage','-background','white','-gravity','East','-splice','8x0',')');
+ for(const c of columns)args.push('(','-clone','0','-gravity','NorthWest','-crop',`${c.width}x${height}+${c.left}+0`,'+repage','-background','white','-gravity','East','-splice','4x0',')');
  args.push('-delete','0','-gravity','NorthWest','+append','-bordercolor','white','-border','20x0',spacedPath);
  await execute('convert',args,options);
  const {stdout:identifiers}=await execute('tesseract',[spacedPath,'stdout','-l','eng','--psm','7','-c','tessedit_char_whitelist=0123456789abcdefABCDEF-','-c','load_system_dawg=0','-c','load_freq_dawg=0'],options);
@@ -87,5 +87,5 @@ export async function inspectReceiptPng(path:string,r:ReceiptImageData){
  const {identifiers,identifierPath,region}=await recognizeReceiptIdentifiers(path);
  const checked=compareReceiptText({text,identifiers},r);
  const version=(await execute('tesseract',['--version'],options)).stdout.split('\n')[0];
- return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region; native glyph columns separated by 8px; 20px white outer border; word dictionaries disabled',identifierGlyphSpacingPx:8,identifierPageSegmentationMode:7,engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
+ return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region; native glyph columns separated by 4px; 20px white outer border; word dictionaries disabled',identifierGlyphSpacingPx:4,identifierPageSegmentationMode:7,engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
 }

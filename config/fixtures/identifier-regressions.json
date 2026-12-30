@@ -84,5 +84,12 @@
     "sourceRun": 52635150431,
     "sourceArtifact": 18245756359,
     "sourceHead": "57adbafcaa19f13499416f734e4bcc9b98cd0516"
+  },
+  {
+    "file": "identifier-zero-after-cc.png",
+    "receiptId": "cc0becfb-da30-4e07-ae91-e8cc52673191",
+    "sha256": "64eb94d7976b3c24dc8948624aa20a23cf89b8e448b86e262824c9f2a0fd4f51",
+    "sourceRun": 52635150431,
+    "source": "chromium-3.png in retained qualified participation artifact"
   }
 ]
