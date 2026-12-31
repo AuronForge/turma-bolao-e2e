@@ -91,5 +91,21 @@
     "sha256": "64eb94d7976b3c24dc8948624aa20a23cf89b8e448b86e262824c9f2a0fd4f51",
     "sourceRun": 52635150431,
     "source": "chromium-3.png in retained qualified participation artifact"
+  },
+  {
+    "file": "identifier-leading-zero.png",
+    "receiptId": "0eab19fa-7a19-4f09-a3b7-9f71e7d20aa9",
+    "sha256": "7e3e77d9804b31c473e51d13ae839b84f4fe958d553647c98824bed1b1ed6cc3",
+    "sourceRun": 52964380243,
+    "sourceArtifact": 18330160839,
+    "source": "Original failed PNG; identifier independently recorded in the Playwright page snapshot"
+  },
+  {
+    "file": "identifier-zero-after-e.png",
+    "receiptId": "e0f5f2d5-b4f6-4e8a-a4d8-9a987bb7f0ad",
+    "sha256": "9c7e77b47356dc46d268bdb55327892c63fef187019977501bffb6d3f35c0d24",
+    "sourceRun": 52963130981,
+    "sourceArtifact": 18329256311,
+    "source": "Original failed PNG; identifier independently recorded in the Playwright page snapshot"
   }
 ]
