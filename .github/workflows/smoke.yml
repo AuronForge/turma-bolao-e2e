@@ -1,5 +1,7 @@
 name: MVP qualification
 on:
+  push:
+    branches: [develop, 'release/**', 'hotfix/**']
   pull_request:
     branches: [develop, main, 'release/**']
   workflow_dispatch:
@@ -37,6 +39,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Enforce approved PR flow
+        run: |
+          python3 .ci/branch-policy.py
+          python3 -m unittest discover -s .ci -p 'test_*.py' -v
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "24"
