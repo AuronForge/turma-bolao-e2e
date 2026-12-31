@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const execute=promisify(execFile);
 const options={timeout:30000,maxBuffer:2*1024*1024,env:{...process.env,OMP_THREAD_LIMIT:'1'}};
+const identifierAlphabets=['0123456789abcdefABCDEF-','0123456789ABCDEF-'] as const;
 export type ReceiptImageData={id:string;issuedAt:string;issuedPaymentStatus:string;participant:{name:string;email:string;whatsApp:string};games:{numbers:number[]}[];totalCents:string;poolSnapshot:{modality:'MEGA_SENA'|'LOTOFACIL'|'QUINA';contestNumber:number;nickname?:string;drawAt:string;pricePerGameCents:string;sharingRule:'EQUAL_PER_PERSON'|'PROPORTIONAL_TO_PAID_GAMES';pixKey:string;pixBeneficiary:string;paymentDeadline:string;submissionDeadline:string;instructions?:string}};
 export type OcrText={text:string;identifiers:string};
 const readable=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[·•]/g,'-').replace(/\s/g,'');
@@ -54,38 +55,67 @@ export function identifierRegion(tsv:string){
  const right=Math.min(Number(page.width),Math.max(...values.map(r=>Number(r.left)+Number(r.width)))+12),bottom=Math.min(Number(page.height),Math.max(...values.map(r=>Number(r.top)+Number(r.height)))+12);
  const region={left,top,width:right-left,height:bottom-top};assert.ok(Object.values(region).every(Number.isSafeInteger)&&region.width>0&&region.height>0,'Invalid identifier region');return region;
 }
-export async function recognizeReceiptIdentifiers(path:string){
- // Fixed pixel preprocessing, independent of the expected identifier. Never
- // retry recognition modes or select text using the persisted value.
- const {stdout:tsv}=await execute('tesseract',[path,'stdout','-l','eng','--psm','6','tsv'],options),region=identifierRegion(tsv);
- const identifierPath=path+'.identifier.png';
- await execute('convert',[path,'-crop',`${region.width}x${region.height}+${region.left}+${region.top}`,'+repage','-bordercolor','white','-border','20',identifierPath],options);
- // Separate occupied raster columns with fixed whitespace. This prevents the OCR
- // line model from collapsing repeated zeros; glyph pixels and order are retained.
- // Neither segmentation nor spacing receives the persisted identifier.
- const width=region.width+40,height=region.height+40;
- const {stdout:pixels}=await execute('convert',[identifierPath,'-alpha','off','-depth','8','rgb:-'],{...options,encoding:'buffer'});
+export function identifierGlyphs(pixels:Uint8Array,width:number,height:number){
+ assert.ok(Number.isSafeInteger(width)&&Number.isSafeInteger(height)&&width>0&&height>0&&width*height<=2_000_000,'Invalid identifier raster dimensions');
  assert.equal(pixels.length,width*height*3,'Unexpected identifier raster size');
- const columns:{left:number;width:number}[]=[];let start=-1;
- for(let x=0;x<=width;x++){
-  let occupied=false;
-  if(x<width)for(let y=0;y<height;y++){const at=(y*width+x)*3;if(Math.min(pixels[at],pixels[at+1],pixels[at+2])<255){occupied=true;break;}}
-  if(occupied&&start<0)start=x;
-  if(!occupied&&start>=0){columns.push({left:start,width:x-start});start=-1;}
+ // Segment actual connected ink, not occupied columns: neighbouring letters can
+ // overlap horizontally without touching. No identifier or UUID positions are used.
+ const ink=new Uint8Array(width*height),seen=new Uint8Array(ink.length),glyphs:{left:number;top:number;width:number;height:number}[]=[];
+ for(let at=0;at<ink.length;at++)ink[at]=Math.min(pixels[at*3],pixels[at*3+1],pixels[at*3+2])<128?1:0;
+ for(let start=0;start<ink.length;start++){
+  if(!ink[start]||seen[start])continue;
+  const queue=[start];seen[start]=1;let left=width,right=0,top=height,bottom=0;
+  while(queue.length){
+   const at=queue.pop()!,x=at%width,y=Math.floor(at/width);left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+   for(let yy=Math.max(0,y-1);yy<=Math.min(height-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(width-1,x+1);xx++){
+    const next=yy*width+xx;if(ink[next]&&!seen[next]){seen[next]=1;queue.push(next);}
+   }
+  }
+  glyphs.push({left,top,width:right-left+1,height:bottom-top+1});
  }
- assert.ok(columns.length>0&&columns.length<=128,'Invalid visible identifier columns');
- const spacedPath=identifierPath+'.spaced.png',args=[identifierPath];
- for(const c of columns)args.push('(','-clone','0','-gravity','NorthWest','-crop',`${c.width}x${height}+${c.left}+0`,'+repage','-background','white','-gravity','East','-splice','4x0',')');
- args.push('-delete','0','-gravity','NorthWest','+append','-bordercolor','white','-border','20x0',spacedPath);
- await execute('convert',args,options);
- const {stdout:identifiers}=await execute('tesseract',[spacedPath,'stdout','-l','eng','--psm','7','-c','tessedit_char_whitelist=0123456789abcdefABCDEF-','-c','load_system_dawg=0','-c','load_freq_dawg=0'],options);
- return {identifiers,identifierPath:spacedPath,region};
+ assert.ok(glyphs.length>0&&glyphs.length<=128,'Invalid visible identifier glyphs');
+ return glyphs.sort((a,b)=>a.left-b.left||a.top-b.top);
+}
+export function readIdentifierPages(output:string,glyphCount:number){
+ assert.ok(Number.isSafeInteger(glyphCount)&&glyphCount>0&&glyphCount<=128,'Invalid recognition page count');
+ const pages=output.split('\f');if(pages.at(-1)?.trim()==='')pages.pop();
+ assert.equal(pages.length,glyphCount,'Missing or duplicated identifier recognition pages');
+ // A connected component can contain touching letters (for example ff). Keep
+ // all recognized characters; never collapse repetitions or repair hexadecimal values.
+ return pages.map(page=>{const glyph=page.replace(/\s/g,'');assert.match(glyph,/^[0-9a-fA-F-]+$/,'Every visible component must be recognized without unknown characters');return glyph;}).join('');
+}
+export function resolveIdentifierReadings(readings:readonly string[],glyphCount:number){
+ const identifiers=new Set<string>();
+ for(const reading of readings){
+  try{const id=readIdentifierPages(reading,glyphCount).toLowerCase();if(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id))identifiers.add(id);}catch{/* An incomplete/invalid reading never contributes a candidate. */}
+ }
+ assert.equal(identifiers.size,1,'Identifier recognition must produce one unambiguous exact UUID');
+ return [...identifiers][0];
+}
+export async function recognizeReceiptIdentifiers(path:string){
+ // Fixed recognition, independent of the expected value. A single-character page
+ // prevents the line model from deleting visible zeros in hexadecimal sequences.
+ const {stdout:tsv}=await execute('tesseract',[path,'stdout','-l','eng','--psm','6','tsv'],options),region=identifierRegion(tsv);
+ const cropPath=path+'.identifier.png';
+ await execute('convert',[path,'-crop',`${region.width}x${region.height}+${region.left}+${region.top}`,'+repage','-bordercolor','white','-border','20',cropPath],options);
+ const width=region.width+40,height=region.height+40;
+ const {stdout:pixels}=await execute('convert',[cropPath,'-alpha','off','-depth','8','rgb:-'],{...options,encoding:'buffer'});
+ const glyphs=identifierGlyphs(pixels,width,height),recognitionPath=cropPath+'.glyphs.tif',identifierPath=cropPath+'.glyphs.png',args=[cropPath];
+ for(const g of glyphs)args.push('(','-clone','0','-gravity','NorthWest','-crop',`${g.width}x${g.height}+${g.left}+${g.top}`,'+repage','-bordercolor','white','-border','10',')');
+ args.push('-delete','0',recognitionPath);await execute('convert',args,options);
+ // Preserve a PNG contact sheet and the exact multi-page recognition input as evidence.
+ await execute('convert',[recognitionPath,'-background','white','-gravity','Center','-append',identifierPath],options);
+ // Always read both supported printed cases. Neither configuration nor selection
+ // receives the persisted UUID. Conflicting valid UUIDs fail instead of choosing a match.
+ const readings=await Promise.all(identifierAlphabets.map(async alphabet=>(await execute('tesseract',[recognitionPath,'stdout','-l','eng','--psm','10','-c','tessedit_char_whitelist='+alphabet,'-c','load_system_dawg=0','-c','load_freq_dawg=0'],options)).stdout));
+ return {identifiers:resolveIdentifierReadings(readings,glyphs.length),identifierPath,recognitionPath,region,glyphCount:glyphs.length};
 }
 export async function inspectReceiptPng(path:string,r:ReceiptImageData){
  const args=[path,'stdout','-l','eng','--psm','6'];
  const {stdout:text}=await execute('tesseract',args,options);
- const {identifiers,identifierPath,region}=await recognizeReceiptIdentifiers(path);
+ const {identifiers,identifierPath,recognitionPath,region,glyphCount}=await recognizeReceiptIdentifiers(path);
  const checked=compareReceiptText({text,identifiers},r);
  const version=(await execute('tesseract',['--version'],options)).stdout.split('\n')[0];
- return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region; native glyph columns separated by 4px; 20px white outer border; word dictionaries disabled',identifierGlyphSpacingPx:4,identifierPageSegmentationMode:7,engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
+ return {text,proof:{source:'persisted-private-receipt',receiptId:r.id,pngSha256:createHash('sha256').update(await readFile(path)).digest('hex'),identifierPngSha256:createHash('sha256').update(await readFile(identifierPath)).digest('hex'),identifierRecognitionSha256:createHash('sha256').update(await readFile(recognitionPath)).digest('hex'),identifierRegion:region,identifierPreprocessing:'visible label region; 8-connected ink components at threshold 128; native component crops with 10px white border; one TIFF page per component; word dictionaries disabled',identifierComponentCount:glyphCount,identifierPageSegmentationMode:10,identifierAlphabets,identifierRecognitionPolicy:'two fixed case alphabets; valid UUID readings must agree; no expected value supplied',engine:version,language:'eng',pageSegmentationMode:6,identifierAlphabet:'0123456789abcdefABCDEF-',normalization:'case, accents, whitespace; middle-dot/hyphen/colon modality separator; tolerant instruction heading only',checked,gameCount:r.games.length}};
 }
+
