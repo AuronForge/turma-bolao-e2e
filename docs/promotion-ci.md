@@ -1,6 +1,6 @@
 # CI dos commits integrados — TB-EN-004
 
-O job obrigatório checks valida a origem dos PRs antes da qualificação. São aceitas features de história para develop/release, releases versionadas para main e hotfixes de história para main/develop, com origem no mesmo repositório. As regras do GitHub continuam impondo PR, resolução de conversas, checks atualizados e merge commit. O verificador não infere o ponto original de criação de uma branch.
+O job obrigatório checks valida a origem dos PRs antes da qualificação. São aceitas features de história para develop, develop para release, releases versionadas para main e hotfixes de história para main/develop, com origem no mesmo repositório. As regras do GitHub continuam impondo PR, resolução de conversas, checks atualizados e merge commit. O verificador não infere o ponto original de criação de uma branch.
 
 O workflow executa em PRs, pushes de develop/release/hotfix e acionamento manual nas branches previstas. O push confere checks ao commit efetivamente integrado, permitindo usá-lo como base elegível de uma release protegida. Plan, checks, suítes e qualification permanecem em runners hospedados; nenhum deploy ou Secret de produção é utilizado.
 
